@@ -1,0 +1,851 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RS Comunicação Visual</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the RS business card as a website. Black stock, white type, metallic gold for brand moments only. Hero with the real card, specialty (adhesive application) first, process, logo file demo, about, contact. Single committed dark look. */
+:root {
+  --bg: #0a0a0b;
+  --panel: #131315;
+  --panel-2: #1b1b1e;
+  --fg: #f5f3ee;
+  --soft: #d6d2c8;
+  --muted: #9a958a;
+  --line: rgba(245,243,238,.12);
+  --gold: #e0b64e;
+  --gold-light: #f8e7a0;
+  --gold-line: rgba(224,182,78,.35);
+  --metal: linear-gradient(180deg, #fff6c4 0%, #f0cf6a 30%, #c08a2a 58%, #e9c25a 80%, #fff0a8 100%);
+  --metal-x: linear-gradient(90deg, #a87a22, #f0cf6a 30%, #fff3b8 50%, #d6a43c 72%, #a87a22);
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+.gold-text { background: var(--metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold); }
+.ic { display: block; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- top bar ---------- */
+.rule { height: 4px; background: var(--metal-x); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; min-height: 72px; }
+.brand img { display: block; height: 34px; width: auto; filter: drop-shadow(0 1px 3px rgba(0,0,0,.6)); }
+
+/* floating glass nav: only the buttons follow the page. Clear glass, not frosted:
+   a barely-there blur, edge highlights and a sheen, so the page shows through */
+.nav, .brand {
+  position: fixed; z-index: 30; top: 16px;
+  right: max(20px, calc((100% - 1120px) / 2 + 20px));
+  display: flex; align-items: center; gap: 2px; padding: 5px;
+  font-size: 14px; font-weight: 600;
+  border-radius: 999px;
+  background:
+    radial-gradient(120% 140% at 20% -40%, rgba(255,255,255,.22), transparent 55%),
+    linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02) 55%, rgba(255,255,255,.06)),
+    rgba(12,12,14,.18);
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -1px 0 rgba(255,255,255,.10),
+    inset 1px 0 0 rgba(255,255,255,.08),
+    inset -1px 0 0 rgba(255,255,255,.08),
+    inset 0 0 14px rgba(255,255,255,.05),
+    0 10px 28px -10px rgba(0,0,0,.75);
+  -webkit-backdrop-filter: blur(1.5px) saturate(170%) brightness(1.08);
+  backdrop-filter: blur(1.5px) saturate(170%) brightness(1.08);
+}
+.nav a { text-decoration: none; color: var(--fg); padding: 9px 15px; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 8px rgba(0,0,0,.5); transition: background .2s, color .2s; white-space: nowrap; }
+.nav a:hover { background: rgba(255,255,255,.10); color: var(--gold-light); }
+.nav .nav-cta {
+  color: var(--gold-light);
+  background: linear-gradient(180deg, rgba(240,207,106,.42), rgba(192,138,42,.22));
+  box-shadow: inset 0 1px 0 rgba(255,246,196,.55), inset 0 0 0 1px rgba(248,231,160,.28);
+}
+.nav .nav-cta:hover { background: linear-gradient(180deg, rgba(240,207,106,.55), rgba(192,138,42,.32)); color: #fff6c4; }
+.nav .sm { display: none; }
+.brand { right: auto; left: max(20px, calc((100% - 1120px) / 2 + 20px)); display: block; padding: 6px 16px; transition: transform .2s; }
+.brand:hover { transform: translateY(-1px); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; cursor: pointer; font: 700 15px var(--body); padding: 15px 24px; text-decoration: none; transition: transform .15s, box-shadow .2s, background .2s, color .2s; }
+.btn .ic { width: 20px; height: 20px; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.97); }
+.btn-gold { background: var(--metal); color: #15100a; box-shadow: 0 10px 30px -12px rgba(224,182,78,.6); }
+.btn-line { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 1px rgba(245,243,238,.35); }
+.btn-line:hover { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-light); }
+.btn-line[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--gold); color: var(--gold-light); }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; padding-block: 64px 72px; }
+.hero::before { content: ""; position: absolute; right: -18%; top: -40%; width: 70%; height: 150%; border-radius: 50%; border-left: 2px solid rgba(224,182,78,.22); pointer-events: none; }
+.hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.hero-text { display: grid; gap: 24px; min-width: 0; }
+.eyebrow { margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.hero h1 {
+  margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(3rem, 8.4vw, 6rem); line-height: .9; letter-spacing: -.005em; text-wrap: balance;
+}
+.hero h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 80ms + 100ms); }
+.hero h1 .gold-text { padding-top: .18em; margin-top: -.18em; background-image: linear-gradient(180deg, #b98428 0%, #e2b64e 20%, #f8e7a0 42%, #c08a2a 70%, #f0cf6a 100%); }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+.lede { margin: 0; max-width: 48ch; font-size: 18px; color: var(--soft); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* card */
+.proof { display: grid; gap: 18px; justify-items: center; min-width: 0; }
+.crop { position: relative; width: min(calc(100% - 48px), 500px); }
+.marks {
+  position: absolute; inset: -22px; pointer-events: none; --mk: rgba(245,243,238,.4);
+  background:
+    linear-gradient(var(--mk), var(--mk)) left 0 top 22px / 14px 1px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) left 22px top 0 / 1px 14px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) right 0 top 22px / 14px 1px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) right 22px top 0 / 1px 14px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) left 0 bottom 22px / 14px 1px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) left 22px bottom 0 / 1px 14px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) right 0 bottom 22px / 14px 1px no-repeat,
+    linear-gradient(var(--mk), var(--mk)) right 22px bottom 0 / 1px 14px no-repeat;
+}
+.card-scene { cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; outline: none; }
+.card-scene.grabbing { cursor: grabbing; }
+.card-scene:focus-visible .tilt { outline: 2px solid var(--gold-light); outline-offset: 6px; border-radius: 4.8% / 7.8%; }
+.card-scene { display: block; width: 100%; aspect-ratio: 1200 / 735; max-width: 100%; perspective: 1600px; border: 0; padding: 0; background: none; color: inherit; font: inherit; animation: deal 1s cubic-bezier(.2,.9,.25,1.05) .3s both; }
+@keyframes deal { from { transform: translateY(-70px) rotate(-8deg) scale(.85); opacity: 0; } }
+.tilt { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+/* No overflow clipping on the faces: phones drop it mid-flip in 3D, which used to
+   flash the image's square corners. The card images carry their own rounded alpha. */
+.face {
+  position: absolute; inset: 0; border-radius: 4.8% / 7.8%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 30px 60px -22px rgba(0,0,0,.9), 0 0 0 1px rgba(224,182,78,.25), 0 0 60px -12px rgba(224,182,78,.22);
+}
+.face img { -webkit-user-drag: none; user-select: none; pointer-events: none; display: block; width: 100%; height: 100%; max-width: none; }
+/* after a flip, a comet of light runs along the card's own gold lines. Each line gets
+   stacked layers sharing one head: a bright core and halo, then ever longer, fainter
+   tails, so the trail fades out behind it. --len (line length) and --d (layer length)
+   are set by the script. */
+.trace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trace use { --len: 3000px; --d: 100px; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--d) calc(var(--len) + 2000px); stroke-dashoffset: var(--d); opacity: 0; }
+.trace .tail3 { stroke: #f3d77a; stroke-width: 7; stroke-opacity: .14; filter: url(#trSoft); }
+.trace .tail2 { stroke: #f8e7a0; stroke-width: 9; stroke-opacity: .24; filter: url(#trSoft); }
+.trace .tail1 { stroke: #fff1c4; stroke-width: 12; stroke-opacity: .42; filter: url(#trSoft); }
+.trace .halo { stroke: #fff3cf; stroke-width: 46; stroke-opacity: .7; filter: url(#trBlur); }
+.trace .core { stroke: #ffffff; stroke-width: 9; }
+.card.shine .trace use { animation: trace 2.1s cubic-bezier(.45,0,.25,1) .1s both; }
+@keyframes trace { 0% { stroke-dashoffset: var(--d); opacity: 0; } 5% { opacity: 1; } 88% { opacity: 1; } 100% { stroke-dashoffset: calc(var(--d) - var(--len) - 700px); opacity: 0; } }
+.back { transform: rotateY(180deg); }
+.back.bx { transform: rotateX(180deg); visibility: hidden; }
+.card[data-axis="X"] .back.by { visibility: hidden; }
+.card[data-axis="X"] .back.bx { visibility: visible; }
+.hint { color: var(--muted); font-size: 14px; margin: 4px 0 0; min-height: 1.6em; text-align: center; }
+
+/* ---------- gold band ---------- */
+.band { background: var(--metal); overflow: hidden; padding-block: 12px; }
+.track { display: flex; align-items: center; width: max-content; animation: scroll 40s linear infinite; }
+.track span { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 21px; letter-spacing: .04em; white-space: nowrap; padding-inline: 22px; color: #15100a; }
+.track i { width: 7px; height: 7px; background: #15100a; transform: rotate(45deg); flex: none; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+section { padding-block: 96px 0; scroll-margin-top: 16px; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 36px; }
+.sec-head h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: .94; margin: 0; text-wrap: balance; max-width: 20ch; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 62ch; font-size: 17px; }
+
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes reveal { from { opacity: .3; transform: translateY(30px); } }
+}
+
+/* specialty: application surfaces */
+.surfaces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.surface { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; padding: 28px 22px 22px; display: grid; gap: 12px; align-content: start; position: relative; transition: background .25s; }
+.surface::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--metal-x); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+.surface:hover { background: var(--panel-2); }
+.surface:hover::after { transform: scaleX(1); }
+.surface .ic { width: 34px; height: 34px; color: var(--gold); stroke-width: 1.4; }
+.surface h3 { margin: 4px 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; }
+.surface p { margin: 0; color: var(--soft); font-size: 14.5px; }
+.surface .spec { margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
+.also { margin-top: 56px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
+.also h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; }
+.also ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+.also li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.also li .ic { width: 20px; height: 20px; color: var(--gold); margin-top: 3px; }
+.also li b { display: block; font-weight: 700; }
+.also li span { color: var(--muted); font-size: 14px; }
+
+/* process */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; gap: 10px; align-content: start; padding-top: 18px; border-top: 1px solid var(--gold-line); }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--display); font-weight: 900; font-size: 44px; line-height: 1; color: var(--gold); }
+.steps h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.steps p { margin: 0; color: var(--soft); font-size: 14.5px; }
+
+/* logo file demo */
+.file-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+.stage { position: relative; width: 100%; max-width: 100%; aspect-ratio: 2.3 / 1; background: #050506; border: 1px solid var(--line); border-radius: 20px; display: grid; place-items: center; overflow: hidden; }
+.art { position: relative; width: 84%; max-width: 100%; aspect-ratio: 651 / 221; }
+.art canvas, .art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
+/* the wipe, the beam and the readout text all follow one progress value set by the script */
+.art canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
+.art img { clip-path: inset(0 100% 0 0); }
+.scan {
+  position: absolute; top: -18%; bottom: -18%; left: 0; width: 2px; margin-left: -1px; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: linear-gradient(180deg, transparent, #fff3c4 18%, #fff 50%, #fff3c4 82%, transparent);
+  box-shadow: 0 0 14px 3px rgba(224,182,78,.55), 0 0 3px 1px rgba(255,246,214,.9);
+}
+.scan::before { content: ""; position: absolute; top: 8%; bottom: 8%; right: 1px; width: 70px; background: linear-gradient(90deg, transparent, rgba(224,182,78,.16)); }
+.scan.on { opacity: 1; }
+.readout dd .glyph { color: var(--gold); }
+.tag { position: absolute; left: 14px; top: 14px; border-radius: 999px; font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; background: rgba(10,10,11,.8); }
+.file-side { display: grid; gap: 20px; min-width: 0; }
+.readout { display: grid; border-top: 1px solid var(--gold-line); font-size: 14px; margin: 0; }
+.readout div { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.readout dt { color: var(--muted); }
+.readout dd { margin: 0; font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.readout dd.ok { color: var(--gold-light); }
+
+/* about */
+.about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; }
+.about p { margin: 0 0 16px; max-width: 60ch; color: var(--soft); font-size: 17px; }
+.about p:last-child { margin: 0; }
+.facts { margin: 0; display: grid; border-top: 1px solid var(--gold-line); }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; text-align: right; }
+
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+.links { display: grid; gap: 10px; }
+.link { display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); min-width: 0; transition: border-color .2s; }
+.link:hover { border-color: var(--gold-line); }
+.link > .ic { width: 26px; height: 26px; color: var(--gold); }
+.link .txt { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.link .txt small { display: block; font-family: var(--mono); font-weight: 400; font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
+.link .txt a { text-decoration: none; }
+.link .txt a:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+.copy { border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--fg); font: 600 13px var(--body); padding: 8px 12px; cursor: pointer; flex: none; }
+.copy:hover { border-color: var(--gold); color: var(--gold-light); }
+
+.order { padding: 28px; background: var(--panel); border: 1px solid var(--gold-line); border-radius: 24px; display: grid; gap: 16px; }
+.order h3 { margin: 0; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 30px; line-height: 1; }
+.order > p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--soft); }
+.field input, .field select, .field textarea {
+  width: 100%; font: 500 15px var(--body); color: var(--fg); background: var(--bg);
+  border: 1px solid rgba(245,243,238,.18); padding: 12px 16px; border-radius: 14px;
+}
+.field textarea { resize: vertical; min-height: 92px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+.field-hint { color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.order .btn { justify-content: center; }
+
+footer { margin-top: 96px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); color: var(--muted); font-size: 13px; }
+footer img { height: 34px; width: auto; display: block; }
+footer span a { color: inherit; text-decoration: none; transition: color .2s; }
+footer span a:hover { color: var(--gold-light); }
+
+.toast { border-radius: 999px; position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; background: var(--metal); color: #15100a; font-weight: 700; font-size: 14px; padding: 10px 18px; transition: .25s; pointer-events: none; z-index: 20; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 960px) {
+  .surfaces { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+}
+@media (max-width: 860px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+  .file-grid, .about, .contact { grid-template-columns: 1fr; }
+  .also { grid-template-columns: 1fr; gap: 16px; }
+  /* on phones the glass bar floats at the bottom, in thumb reach */
+  .nav { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); font-size: 13.5px; }
+  .nav a { padding: 10px 12px; }
+  .nav .lg { display: none; }
+  .nav .sm { display: inline; }
+  footer .wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 380px) {
+  .nav { font-size: 12.5px; }
+  .nav a { padding: 9px 9px; }
+}
+@media (max-width: 560px) {
+  .surfaces, .steps, .also ul, .row2 { grid-template-columns: 1fr; }
+  .hero { padding-block: 40px 56px; }
+  section { padding-top: 72px; }
+  /* 40px pill centred in the 4px rule + 72px header band at load */
+  .brand { top: calc(20px + env(safe-area-inset-top, 0px)); padding: 5px 13px; }
+  .brand img { height: 28px; }
+  .readout div { grid-template-columns: 7em 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- gold lines of the business card, in the card image's own 1200 × 735 pixels -->
+  <filter id="trBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="11"/></filter>
+  <filter id="trSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+  <path id="trFront" d="M146,-6 C150,90 168,190 205,290 C232,360 285,425 350,452 C420,482 470,525 560,575 C610,603 650,628 690,656 L745,694 L1128,694 Q1157,694 1157,665 L1157,72 Q1157,44 1128,44 L222,44"/>
+  <path id="trBackFrame" d="M742,44 L1128,44 Q1157,44 1157,72 L1157,665 Q1157,694 1128,694 L570,694"/>
+  <path id="trBackSwoosh" d="M200,740 C300,706 420,662 520,612 C622,560 710,492 757,420 C774,390 783,358 787,328 L789,316"/>
+  <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m22 7-10 6.5L2 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7.5 12.5 3 3 6-7"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16.5v-4L5.3 7h13.4l2.3 5.5v4"/><path d="M3 12.5h18"/><path d="M9 16.5h6"/><circle cx="6.5" cy="16.8" r="2"/><circle cx="17.5" cy="16.8" r="2"/></symbol>
+  <symbol id="i-wrap" viewBox="0 0 24 24"><path d="M4 6h16l-1.5 5h-13z"/><path d="M12 11v9"/><path d="M9.5 20h5"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5h18"/><path d="M4.5 9.5V20h15V9.5"/><path d="M10 20v-6h4v6"/></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/></symbol>
+</svg>
+
+<div class="rule" aria-hidden="true"></div>
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="RS Comunicação Visual, início"><img src="img/logo-rs.webp" alt="RS Comunicação Visual" width="651" height="221"></a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#como-funciona"><span class="lg">Como funciona</span><span class="sm">Processo</span></a>
+      <a href="#sobre">Sobre</a>
+      <a class="nav-cta" href="#contato">Orçamento</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Aplicação de adesivos · Robelei Santos</p>
+      <h1><span class="w" style="--i:0">Adesivo</span> <span class="w" style="--i:1">aplicado</span> <span class="w" style="--i:2">com</span> <span class="w gold-text" style="--i:3">precisão.</span></h1>
+      <p class="lede">Adesivos em veículos, vitrines, paredes e fachadas, envelopamento, letras em PVC, acrílico e MDF e plotagem. O atendimento é direto com o Robelei, da medição ao acabamento.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://wa.me/5554999318860?text=Ol%C3%A1%2C%20Robelei!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>Pedir orçamento</a>
+        <a class="btn btn-line" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+
+    <div class="proof">
+      <div class="crop">
+        <div class="marks" aria-hidden="true"></div>
+        <button class="card-scene" id="cardScene" aria-label="Virar o cartão de visita">
+          <div class="tilt" id="tilt">
+            <div class="card" id="card">
+              <div class="face front"><img draggable="false" src="img/frente.webp" alt="Frente do cartão: logo RS Comunicação Visual em dourado sobre fundo preto" width="1200" height="735"><svg class="trace" viewBox="0 0 1200 735" preserveAspectRatio="none" aria-hidden="true" data-paths="trFront"></svg></div>
+              <div class="face back by"><img draggable="false" src="img/verso.webp" alt="Verso do cartão: serviços, WhatsApp (54) 9 9931-8860, Instagram @robeleisantos, e-mail rsvisual14@gmail.com e QR code" width="1200" height="735"><svg class="trace" viewBox="0 0 1200 735" preserveAspectRatio="none" aria-hidden="true" data-paths="trBackFrame trBackSwoosh"></svg></div>
+              <div class="face back bx" aria-hidden="true"><img draggable="false" src="img/verso.webp" alt="" width="1200" height="735"><svg class="trace" viewBox="0 0 1200 735" preserveAspectRatio="none" aria-hidden="true" data-paths="trBackFrame trBackSwoosh"></svg></div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <p class="hint" id="hint">Toque ou arraste o cartão para girar.</p>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="track">
+    <span>Adesivos veiculares</span><i></i><span>Envelopamento</span><i></i><span>Vitrines</span><i></i><span>Paredes</span><i></i><span>Fachadas</span><i></i><span>Letras em PVC, acrílico e MDF</span><i></i><span>Plotagem</span><i></i><span>Cartão de visita</span><i></i>
+    <span>Adesivos veiculares</span><i></i><span>Envelopamento</span><i></i><span>Vitrines</span><i></i><span>Paredes</span><i></i><span>Fachadas</span><i></i><span>Letras em PVC, acrílico e MDF</span><i></i><span>Plotagem</span><i></i><span>Cartão de visita</span><i></i>
+  </div>
+</div>
+
+<main>
+  <section class="reveal" id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Especialidade</p>
+        <h2>Aplicação de adesivos em qualquer superfície</h2>
+        <p>Cada superfície pede um vinil e um jeito de aplicar. Carro tem curva, vidro mostra qualquer bolha e parede precisa estar preparada. É isso que garante um adesivo que dura.</p>
+      </div>
+      <div class="surfaces">
+        <article class="surface">
+          <svg class="ic"><use href="#i-car"/></svg>
+          <h3>Veículos</h3>
+          <p>Identificação de empresa, propaganda e frota em carros, utilitários e caminhões.</p>
+          <div class="spec">Vinil automotivo · recortado ou impresso</div>
+        </article>
+        <article class="surface">
+          <svg class="ic"><use href="#i-wrap"/></svg>
+          <h3>Envelopamento</h3>
+          <p>Troca de cor e proteção da pintura, no carro inteiro ou em partes como teto, capô e retrovisores.</p>
+          <div class="spec">Vinil de envelopamento</div>
+        </article>
+        <article class="surface">
+          <svg class="ic"><use href="#i-store"/></svg>
+          <h3>Vitrines e vidros</h3>
+          <p>Logo, horário de funcionamento, adesivo jateado para privacidade e perfurado para propaganda no vidro.</p>
+          <div class="spec">Jateado · perfurado · recortado</div>
+        </article>
+        <article class="surface">
+          <svg class="ic"><use href="#i-wall"/></svg>
+          <h3>Paredes e ambientes</h3>
+          <p>Adesivos decorativos e sinalização interna para lojas, escritórios e consultórios.</p>
+          <div class="spec">Vinil fosco ou brilho</div>
+        </article>
+      </div>
+
+      <div class="also">
+        <h3>Outros serviços</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Fachadas</b><span>Comunicação da frente da loja, pensada para ser vista da rua.</span></div></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Letras em PVC expandido, acrílico e MDF</b><span>Letras e logos em relevo para paredes e recepções.</span></div></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Plotagens</b><span>Recorte em vinil para portas, vidros e sinalização.</span></div></li>
+          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Cartão de visita</b><span>Criação e impressão, como o cartão aqui em cima.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="como-funciona">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Do primeiro contato ao adesivo aplicado</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Contato e medidas</h3><p>Mande pelo WhatsApp uma foto do local ou do veículo, as medidas aproximadas e a arte, se já tiver.</p></li>
+        <li><h3>Arte e aprovação</h3><p>Sem arte pronta? Um designer parceiro cria. A arte é ajustada para o tamanho real e você aprova antes de qualquer corte ou impressão.</p></li>
+        <li><h3>Preparação da superfície</h3><p>Limpeza e desengraxe do local, para o adesivo aderir direito e durar mais.</p></li>
+        <li><h3>Aplicação e acabamento</h3><p>Aplicação com espátula, sem bolhas, refile nas bordas e conferência final com você.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="reveal" id="arquivo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Arquivo da arte</p>
+        <h2>Sua logo pronta para aplicar em qualquer tamanho</h2>
+        <p>Muita gente só tem a logo em foto ou print do celular. Ampliada para um carro ou uma vitrine, ela fica serrilhada e borrada. Para resolver isso, a RS trabalha com um designer parceiro, que redesenha a logo em vetor ou cria a arte do zero para quem ainda não tem. Veja a diferença na própria logo da RS.</p>
+      </div>
+      <div class="file-grid">
+        <div class="stage" id="stage">
+          <div class="art">
+            <canvas id="px" aria-label="Logo RS em baixa resolução, pixelada"></canvas>
+            <img id="hdLogo" src="img/logo-rs.webp" alt="Logo RS Comunicação Visual em alta definição" width="651" height="221">
+            <div class="scan" id="scan"></div>
+          </div>
+          <span class="tag" id="tag">print-do-whatsapp.jpg</span>
+        </div>
+        <div class="file-side">
+          <dl class="readout" aria-live="polite">
+            <div><dt>Arquivo</dt><dd id="rFile">print-do-whatsapp.jpg</dd></div>
+            <div><dt>Resolução</dt><dd id="rSize">65 × 22 px</dd></div>
+            <div><dt>Ampliado</dt><dd id="rBig">Serrilhado e sem definição</dd></div>
+            <div><dt>Pronto pra aplicar</dt><dd id="rOk">Não</dd></div>
+          </dl>
+          <button class="btn btn-line" id="vecBtn" aria-pressed="false">Vetorizar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="sobre">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Quem atende</p>
+        <h2>Robelei Santos</h2>
+      </div>
+      <div class="about">
+        <div>
+          <p>A RS Comunicação Visual é o trabalho de Robelei Santos. O atendimento é direto com quem mede, produz e aplica, então o que foi combinado no orçamento é o que vai para o carro, a vitrine ou a parede.</p>
+          <p>Atende comércios, prestadores de serviço e quem quer identificar o próprio veículo, de um adesivo de porta a uma fachada completa.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Responsável</dt><dd>Robelei Santos</dd></div>
+          <div><dt>Especialidade</dt><dd>Aplicação de adesivos</dd></div>
+          <div><dt>Atendimento</dt><dd>WhatsApp, Instagram e e-mail</dd></div>
+          <div><dt>Região</dt><dd>Erechim e região · RS</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal" id="contato">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Contato</p>
+        <h2>Peça seu orçamento</h2>
+        <p>Com uma foto e as medidas aproximadas já dá para ter uma ideia de valor e prazo.</p>
+      </div>
+      <div class="contact">
+        <div class="links">
+          <div class="link">
+            <svg class="ic"><use href="#i-whats"/></svg>
+            <span class="txt"><small>WhatsApp</small><a href="https://wa.me/5554999318860" target="_blank" rel="noopener">(54) 9 9931-8860</a></span>
+            <button class="copy" data-copy="(54) 99931-8860">Copiar</button>
+          </div>
+          <div class="link">
+            <svg class="ic"><use href="#i-insta"/></svg>
+            <span class="txt"><small>Instagram</small><a href="https://www.instagram.com/robeleisantos/" target="_blank" rel="noopener">@robeleisantos</a></span>
+            <button class="copy" data-copy="@robeleisantos">Copiar</button>
+          </div>
+          <div class="link">
+            <svg class="ic"><use href="#i-mail"/></svg>
+            <span class="txt"><small>E-mail</small><a href="mailto:rsvisual14@gmail.com?subject=Or%C3%A7amento%20pelo%20site">rsvisual14@gmail.com</a></span>
+            <button class="copy" data-copy="rsvisual14@gmail.com">Copiar</button>
+          </div>
+        </div>
+
+        <form class="order" id="order" novalidate>
+          <h3>Monte sua mensagem</h3>
+          <p>Preencha e o WhatsApp abre com o texto pronto para enviar.</p>
+          <div class="row2">
+            <div class="field"><label for="fNome">Seu nome</label><input id="fNome" type="text" autocomplete="name" placeholder="Como podemos te chamar"></div>
+            <div class="field"><label for="fServ">Serviço</label>
+              <select id="fServ">
+                <option>Adesivo em veículo</option>
+                <option>Envelopamento</option>
+                <option>Adesivo em vitrine ou vidro</option>
+                <option>Adesivo em parede</option>
+                <option>Fachada</option>
+                <option>Letras em PVC, acrílico ou MDF</option>
+                <option>Plotagem</option>
+                <option>Cartão de visita</option>
+                <option>Criação de arte ou logo</option>
+                <option>Outro</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="fLocal">Onde vai ser o serviço</label><input id="fLocal" type="text" autocomplete="address-level3" placeholder="Ex.: Centro, Rua Itália" aria-describedby="fLocalHint"><small class="field-hint" id="fLocalHint">Se for em Erechim, escreva o bairro e a rua. Se for em outra cidade, só o nome da cidade.</small></div>
+          <div class="field"><label for="fDet">Detalhes</label><textarea id="fDet" placeholder="Ex.: adesivo com a logo nas duas portas de um Fiorino, cerca de 60 × 40 cm cada."></textarea></div>
+          <a class="btn btn-gold" id="sendWa" href="https://wa.me/5554999318860" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>Enviar pelo WhatsApp</a>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-rs.webp" alt="RS Comunicação Visual" width="651" height="221">
+    <span>© 2026 RS Comunicação Visual · Robelei Santos</span>
+    <span><a href="https://wa.me/5554999318860" target="_blank" rel="noopener">(54) 9 9931-8860</a> · <a href="mailto:rsvisual14@gmail.com">rsvisual14@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // floating logo always goes back to the very top
+  document.querySelector('.brand').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  // build the comet layers on each card face, sized to each gold line
+  var LAYERS = [['tail3', 700], ['tail2', 380], ['tail1', 170], ['halo', 60], ['core', 34]];
+  document.querySelectorAll('.trace[data-paths]').forEach(function (svg) {
+    svg.getAttribute('data-paths').split(' ').forEach(function (id) {
+      var path = document.getElementById(id);
+      var len = path && path.getTotalLength ? Math.ceil(path.getTotalLength()) : 3000;
+      LAYERS.forEach(function (l) {
+        var u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        u.setAttribute('href', '#' + id);
+        u.setAttribute('class', l[0]);
+        u.style.setProperty('--len', len + 'px');
+        u.style.setProperty('--d', l[1] + 'px');
+        svg.appendChild(u);
+      });
+    });
+  });
+
+  // Business card: tap a side to flip it away from that side, or grab it and spin it.
+  // One state object holds the card's own turn; one loop elsewhere handles the idle sway.
+  var scene = document.getElementById('cardScene');
+  var card = document.getElementById('card');
+  var tilt = document.getElementById('tilt');
+  var hint = document.getElementById('hint');
+  var HINT_FRONT = 'Toque ou arraste o cartão para girar.';
+  var HINT_BACK = 'Aponte a câmera para o QR code para abrir o Instagram.';
+  var st = { rx: 0, ry: 0, lift: 0 }, tween = null, settledBack = false;
+  var userFlipped = false, dragging = false, drag = null, suppressClick = false;
+  function render() {
+    card.style.transform = 'rotateX(' + st.rx.toFixed(2) + 'deg) rotateY(' + st.ry.toFixed(2) + 'deg) translateZ(' +
+      (st.lift * 80).toFixed(1) + 'px) scale(' + (1 + st.lift * .04).toFixed(4) + ')';
+  }
+  function backNow() { return Math.cos(st.ry * Math.PI / 180) * Math.cos(st.rx * Math.PI / 180) < 0; }
+  function setHint() { hint.textContent = backNow() ? HINT_BACK : HINT_FRONT; }
+  // Two copies of the back exist, one pre-turned on each axis. A resting half turn on X
+  // (showing .bx) looks exactly like a resting half turn on Y (showing .by), so before
+  // a new move the card can switch between them without any visible change.
+  function toY() {
+    if (card.dataset.axis === 'X') {
+      var back = backNow();
+      st.rx = 0; st.ry = back ? 180 : 0; card.dataset.axis = 'Y';
+    } else {
+      st.ry = ((st.ry + 180) % 360 + 360) % 360 - 180;
+    }
+    render();
+  }
+  function settle() {
+    setHint();
+    var b = backNow();
+    if (b !== settledBack) {
+      settledBack = b;
+      card.classList.remove('shine'); void card.offsetWidth; card.classList.add('shine');
+    }
+  }
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var easeFlip = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  function animateTo(to, dur, opts) {
+    var from = { rx: st.rx, ry: st.ry, lift: st.lift }, t0 = performance.now();
+    var me = tween = { kind: opts.kind || 'settle' };
+    if (reduce) dur = 1;
+    (function step(now) {
+      if (me !== tween) return; // replaced by a newer move
+      var t = Math.min(1, (now - t0) / dur), e = (opts.ease || easeOut)(t);
+      st.rx = from.rx + (to.rx - from.rx) * e;
+      st.ry = from.ry + (to.ry - from.ry) * e;
+      st.lift = opts.lift ? Math.sin(Math.PI * t) * opts.lift : from.lift * (1 - e);
+      render();
+      if (t < 1) requestAnimationFrame(step);
+      else { tween = null; settle(); }
+    })(t0);
+  }
+  // click / tap: the pressed side sinks and the card turns over
+  function flip(axis, dir) {
+    if (tween) return;
+    dir = dir || 1;
+    if (axis === 'X') {
+      var back = backNow();
+      card.dataset.axis = 'X';
+      st.ry = 0; st.rx = back ? -dir * 180 : 0;
+      render();
+      animateTo({ rx: st.rx + dir * 180, ry: 0 }, 900, { kind: 'flip', lift: 1, ease: easeFlip });
+    } else {
+      toY();
+      animateTo({ rx: 0, ry: Math.round(st.ry / 180) * 180 + dir * 180 }, 900, { kind: 'flip', lift: 1, ease: easeFlip });
+    }
+  }
+  scene.addEventListener('click', function (e) {
+    if (suppressClick) { suppressClick = false; return; }
+    userFlipped = true;
+    if (!e.detail) { flip('Y', 1); return; } // keyboard
+    var r = scene.getBoundingClientRect();
+    var dx = (e.clientX - r.left) / r.width - .5, dy = (e.clientY - r.top) / r.height - .5;
+    if (Math.abs(dx) >= Math.abs(dy)) flip('Y', dx < 0 ? -1 : 1);
+    else flip('X', dy < 0 ? 1 : -1);
+  });
+  // drag: sideways spins the card freely, up and down tilts it a little; on release it
+  // keeps spinning with the throw and comes to rest on whichever face is nearer
+  scene.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t: performance.now(), v: 0, moved: false };
+  });
+  scene.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (tween && tween.kind === 'flip') { drag = null; return; } // let a flip finish
+      drag.moved = true; dragging = true; userFlipped = true;
+      tween = null; toY();
+      drag.ry0 = st.ry;
+      scene.classList.add('grabbing');
+      try { scene.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    var w = scene.getBoundingClientRect().width;
+    var now = performance.now(), dt = Math.max(8, now - drag.t);
+    var ry = drag.ry0 + dx / w * 200; // a full card width is a bit more than half a turn
+    drag.v = .7 * drag.v + .3 * ((ry - st.ry) / dt * 1000);
+    drag.t = now;
+    st.ry = ry;
+    st.rx = Math.max(-28, Math.min(28, -dy * .25));
+    st.lift = Math.min(.4, st.lift + .04);
+    render(); setHint();
+    e.preventDefault();
+  });
+  function release(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (!d.moved) return; // a plain tap: the click handler flips it
+    dragging = false; suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 0);
+    scene.classList.remove('grabbing');
+    var v = performance.now() - d.t > 90 ? 0 : Math.max(-2400, Math.min(2400, d.v)); // held still = no throw
+    var target = Math.round((st.ry + v * .25) / 180) * 180;
+    animateTo({ rx: 0, ry: target }, Math.max(450, Math.min(1700, 380 + Math.abs(target - st.ry) * 2.4)), {});
+  }
+  scene.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  scene.addEventListener('pointerup', release);
+  scene.addEventListener('pointercancel', release);
+  render();
+  if (!reduce) {
+    setTimeout(function () { if (!userFlipped) flip('Y', 1); }, 2600);
+    setTimeout(function () { if (!userFlipped && settledBack) flip('Y', 1); }, 6800);
+  }
+  // one loop drives both the idle sway and the pointer tilt, easing between them,
+  // so leaving the card never snaps it back to the start of the sway
+  if (!reduce) {
+    var ptr = null, cur = { rx: 0, ry: 0 }, t0 = performance.now();
+    if (window.matchMedia('(hover: hover)').matches) {
+      scene.addEventListener('pointermove', function (e) {
+        var r = scene.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        ptr = { rx: (.5 - y) * 14, ry: (x - .5) * 20 };
+      });
+      scene.addEventListener('pointerleave', function () { ptr = null; });
+    }
+    (function sway(now) {
+      var t = (now - t0) / 1000;
+      var amp = Math.min(1, Math.max(0, (t - 1.4) / 2));
+      var c = Math.cos(t * 2 * Math.PI / 7);
+      var target = dragging ? { rx: 0, ry: 0 } : ptr || { rx: 3 * c * amp, ry: -5 * c * amp };
+      var k = ptr || dragging ? .18 : .05;
+      cur.rx += (target.rx - cur.rx) * k;
+      cur.ry += (target.ry - cur.ry) * k;
+      tilt.style.setProperty('--rx', cur.rx.toFixed(3) + 'deg');
+      tilt.style.setProperty('--ry', cur.ry.toFixed(3) + 'deg');
+      requestAnimationFrame(sway);
+    })(t0);
+  }
+
+  // low-res version of the real logo, drawn from the same file
+  var px = document.getElementById('px');
+  var hd = document.getElementById('hdLogo');
+  function drawPixel() {
+    var w = 65, h = 22;
+    px.width = w; px.height = h;
+    var c = px.getContext('2d');
+    c.fillStyle = '#050506'; c.fillRect(0, 0, w, h);
+    c.drawImage(hd, 0, 0, w, h);
+    var img = c.getImageData(0, 0, w, h), d = img.data, seed = 11;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    for (var i = 0; i < d.length; i += 4) {
+      var lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      var n = (rnd() - .5) * (lum > 30 ? 60 : 18);
+      d[i] = Math.max(0, Math.min(255, d[i] + n));
+      d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n * .85));
+      d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n * .5));
+    }
+    c.putImageData(img, 0, 0);
+  }
+  if (hd.complete && hd.naturalWidth) drawPixel(); else hd.addEventListener('load', drawPixel);
+
+  var stage = document.getElementById('stage');
+  var vecBtn = document.getElementById('vecBtn');
+  var tag = document.getElementById('tag');
+  var r = { file: document.getElementById('rFile'), size: document.getElementById('rSize'), big: document.getElementById('rBig'), ok: document.getElementById('rOk') };
+  var states = {
+    lo: { file: 'print-do-whatsapp.jpg', size: '65 × 22 px', big: 'Serrilhado e sem definição', ok: 'Não', btn: 'Vetorizar' },
+    hi: { file: 'logo-rs-vetor.pdf', size: 'Vetor, sem limite de tamanho', big: 'Contorno nítido em qualquer medida', ok: 'Sim, de adesivo de porta a fachada', btn: 'Ver o arquivo original' }
+  };
+  // One sweep drives everything: left of the beam is the new file, right of it the old
+  // one, and each readout line is rewritten letter by letter at the same pace.
+  var scan = document.getElementById('scan');
+  var GLYPHS = '░▒▓#/\\<>01';
+  var isHd = false, sweeping = false;
+  function mix(from, to, p) {
+    var n = Math.max(from.length, to.length), cut = Math.floor(p * (n + 3)), out = '';
+    for (var i = 0; i < n; i++) {
+      if (i < cut - 3) out += esc(to.charAt(i));
+      else if (i < cut) out += '<span class="glyph">' + esc(GLYPHS.charAt((Math.random() * GLYPHS.length) | 0)) + '</span>';
+      else out += esc(from.charAt(i));
+    }
+    return out;
+  }
+  function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function frame(p, toHd, a, b) {
+    var pct = (p * 100).toFixed(2) + '%', rest = ((1 - p) * 100).toFixed(2) + '%';
+    // new layer shows left of the beam, old layer right of it
+    (toHd ? hd : px).style.clipPath = 'inset(0 ' + rest + ' 0 0)';
+    (toHd ? px : hd).style.clipPath = 'inset(0 0 0 ' + pct + ')';
+    scan.style.left = pct;
+    ['file', 'size', 'big', 'ok'].forEach(function (k) {
+      r[k].innerHTML = p >= 1 ? esc(b[k]) : mix(a[k], b[k], p);
+    });
+    tag.textContent = p < .5 ? a.file : b.file;
+    r.ok.classList.toggle('ok', toHd ? p > .9 : false);
+  }
+  frame(0, true, states.lo, states.lo);
+  vecBtn.addEventListener('click', function () {
+    if (sweeping) return;
+    var a = isHd ? states.hi : states.lo;
+    isHd = !isHd;
+    var b = isHd ? states.hi : states.lo, toHd = isHd;
+    vecBtn.setAttribute('aria-pressed', String(isHd));
+    vecBtn.textContent = b.btn;
+    if (reduce) { frame(1, toHd, a, b); return; }
+    sweeping = true; scan.classList.add('on');
+    var t0 = performance.now(), dur = 1500;
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / dur);
+      var p = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // ease in-out
+      frame(p, toHd, a, b);
+      if (t < 1) requestAnimationFrame(step);
+      else { sweeping = false; scan.classList.remove('on'); }
+    })(t0);
+  });
+
+  // WhatsApp message builder
+  var fNome = document.getElementById('fNome'), fServ = document.getElementById('fServ'), fDet = document.getElementById('fDet'), fLocal = document.getElementById('fLocal'), send = document.getElementById('sendWa');
+  function buildLink() {
+    var msg = 'Olá, Robelei!';
+    if (fNome.value.trim()) msg += ' Meu nome é ' + fNome.value.trim() + '.';
+    msg += ' Gostaria de um orçamento de: ' + fServ.value + '.';
+    if (fLocal.value.trim()) msg += '\nLocal: ' + fLocal.value.trim();
+    if (fDet.value.trim()) msg += '\n\n' + fDet.value.trim();
+    send.href = 'https://wa.me/5554999318860?text=' + encodeURIComponent(msg);
+  }
+  [fNome, fServ, fLocal, fDet].forEach(function (el) { el.addEventListener('input', buildLink); el.addEventListener('change', buildLink); });
+  document.getElementById('order').addEventListener('submit', function (e) { e.preventDefault(); });
+  buildLink();
+
+  // copy buttons
+  var toast = document.getElementById('toast');
+  var tId;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(tId);
+    tId = setTimeout(function () { toast.classList.remove('on'); }, 1800);
+  }
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var val = b.getAttribute('data-copy');
+      var p;
+      try { p = navigator.clipboard.writeText(val); } catch (e) { p = Promise.reject(e); }
+      p.then(function () { showToast('Copiado: ' + val); }, function () {
+        var rg = document.createRange(); rg.selectNodeContents(b.previousElementSibling);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(rg);
+        showToast('Selecionado. Use Ctrl+C para copiar.');
+      });
+    });
+  });
+})();
+</script>
