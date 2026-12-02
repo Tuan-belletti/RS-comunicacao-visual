@@ -61,7 +61,7 @@ a { color: inherit; }
   position: fixed; z-index: 30; top: 16px;
   right: max(clamp(20px, 4vw, 64px), calc((100% - 1560px) / 2 + clamp(20px, 4vw, 64px)));
 }
-.nav, .brand, .map-switch {
+.nav, .brand {
   display: flex; align-items: center; gap: 2px; padding: 5px;
   font-size: 14px; font-weight: 600;
   border-radius: 999px;
@@ -191,24 +191,38 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
   @keyframes reveal { from { opacity: .3; transform: translateY(30px); } }
 }
 
-/* specialty: application surfaces */
-.surfaces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.surface { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; padding: 28px 22px 22px; display: grid; gap: 12px; align-content: start; position: relative; transition: background .25s; }
-.surface::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--metal-x); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
-.surface:hover { background: var(--panel-2); }
-.surface:hover::after { transform: scaleX(1); }
-.surface .ic { width: 34px; height: 34px; color: var(--gold); stroke-width: 1.4; }
-.surface h3 { margin: 4px 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; }
-.surface p { margin: 0; color: var(--soft); font-size: 14.5px; }
-.surface .spec { margin-top: 6px; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+/* services: plain two-column list, no icons */
+.svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; border-top: 1px solid var(--gold-line); }
+.svc li { display: grid; grid-template-columns: minmax(180px, 15ch) 1fr; gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.svc h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 24px; line-height: 1.05; }
+.svc p { margin: 0; color: var(--soft); font-size: 15.5px; }
 
-.also { margin-top: 56px; display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: start; }
-.also h3 { margin: 0; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 26px; line-height: 1; }
-.also ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
-.also li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
-.also li .ic { width: 20px; height: 20px; color: var(--gold); margin-top: 3px; }
-.also li b { display: block; font-weight: 700; }
-.also li span { color: var(--muted); font-size: 14px; }
+/* work gallery: masonry columns, featured first, the rest behind a button */
+.gallery { columns: 3 240px; column-gap: 14px; }
+.gal-more { margin-top: 14px; }
+.shot { break-inside: avoid; margin: 0 0 18px; }
+.shot button { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); cursor: zoom-in; }
+.shot img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.shot button:hover img { transform: scale(1.03); }
+.shot button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.shot figcaption { margin-top: 8px; padding-inline: 2px; font-size: 13.5px; color: var(--muted); }
+.shot .play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 999px; background: rgba(10,10,11,.55); border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.shot .play::after { content: ""; position: absolute; left: 23px; top: 18px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent #fff; }
+.is-video button { cursor: pointer; }
+.more-bar { display: flex; justify-content: center; margin-top: 18px; }
+
+/* lightbox */
+.lb { width: 100vw; height: 100dvh; max-width: 100vw; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: transparent; color: var(--fg); }
+.lb::backdrop { background: rgba(5,5,6,.94); }
+.lb-inner { position: relative; width: 100%; height: 100%; display: grid; place-items: center; padding: 64px 72px 76px; box-sizing: border-box; }
+.lb-media img, .lb-media video { display: block; max-width: min(100%, 1400px); max-height: calc(100dvh - 150px); width: auto; height: auto; border-radius: 14px; background: #000; }
+.lb-cap { position: absolute; left: 16px; right: 16px; bottom: 26px; margin: 0; text-align: center; font-size: 14.5px; color: var(--soft); }
+.lb-btn { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 999px; cursor: pointer; color: var(--fg); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.3); }
+.lb-btn:hover { color: var(--gold-light); border-color: var(--gold-line); }
+.lb-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lb-close { top: 14px; right: 14px; }
+.lb-prev { left: 14px; top: 50%; margin-top: -24px; }
+.lb-next { right: 14px; top: 50%; margin-top: -24px; }
 
 /* process */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
@@ -223,16 +237,9 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 .art { position: relative; width: 84%; max-width: 100%; aspect-ratio: 651 / 221; }
 .art canvas, .art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; max-width: none; }
 /* the wipe, the beam and the readout text all follow one progress value set by the script */
-.art canvas { image-rendering: pixelated; image-rendering: crisp-edges; }
 .art img { clip-path: inset(0 100% 0 0); }
-.scan {
-  position: absolute; top: -18%; bottom: -18%; left: 0; width: 2px; margin-left: -1px; pointer-events: none; opacity: 0; transition: opacity .25s;
-  background: linear-gradient(180deg, transparent, #fff3c4 18%, #fff 50%, #fff3c4 82%, transparent);
-  box-shadow: 0 0 14px 3px rgba(224,182,78,.55), 0 0 3px 1px rgba(255,246,214,.9);
-}
-.scan::before { content: ""; position: absolute; top: 8%; bottom: 8%; right: 1px; width: 70px; background: linear-gradient(90deg, transparent, rgba(224,182,78,.16)); }
+.scan { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; pointer-events: none; opacity: 0; transition: opacity .2s; background: rgba(224,182,78,.7); }
 .scan.on { opacity: 1; }
-.readout dd .glyph { color: var(--gold); }
 .tag { position: absolute; left: 14px; top: 14px; border-radius: 999px; font-family: var(--mono); font-size: 11px; color: var(--muted); border: 1px solid var(--line); padding: 3px 8px; background: rgba(10,10,11,.8); }
 .file-side { display: grid; gap: 20px; min-width: 0; }
 .readout { display: grid; border-top: 1px solid var(--gold-line); font-size: 14px; margin: 0; }
@@ -241,10 +248,22 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 .readout dd { margin: 0; font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
 .readout dd.ok { color: var(--gold-light); }
 
+/* testimonials */
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.quote { margin: 0; display: grid; gap: 18px; align-content: space-between; padding: 26px 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+.quote blockquote { margin: 0; }
+.quote blockquote p { margin: 0; font-size: 16.5px; color: var(--fg); }
+.quote blockquote p::before { content: "\201C"; display: block; height: .5em; margin-bottom: 6px; font-family: var(--display); font-size: 52px; line-height: 1; color: var(--gold); }
+.quote figcaption { display: grid; gap: 2px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; }
+.quote figcaption span { color: var(--muted); }
+
 /* about */
-.about { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: start; }
+.about { display: grid; grid-template-columns: minmax(240px, 400px) 1fr; gap: clamp(32px, 4vw, 64px); align-items: start; }
+.portrait { margin: 0; border-radius: 24px; overflow: hidden; border: 1px solid var(--gold-line); background: var(--panel); }
+.portrait img { display: block; width: 100%; height: auto; }
+.about-body { display: grid; gap: 32px; min-width: 0; }
 .about p { margin: 0 0 16px; max-width: 60ch; color: var(--soft); font-size: 17px; }
-.about p:last-child { margin: 0; }
+.about-text p:last-child { margin: 0; }
 .facts { margin: 0; display: grid; border-top: 1px solid var(--gold-line); }
 .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
 .facts dt { color: var(--muted); }
@@ -262,23 +281,7 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 .link .txt a { text-decoration: none; }
 .link .txt .note { display: block; margin-top: 3px; font-weight: 400; font-size: 13.5px; color: var(--muted); }
 .map { margin: 32px 0 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--panel); }
-.map .frame { position: relative; isolation: isolate; }
-.map iframe { display: block; width: 100%; height: 380px; border: 0; filter: grayscale(1) invert(.94) contrast(1.15) brightness(1.05); transition: filter .5s ease; }
-.map .frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--gold); mix-blend-mode: multiply; pointer-events: none; transition: opacity .5s ease; }
-.map.is-original iframe { filter: none; }
-.map.is-original .frame::after { opacity: 0; }
-/* glass switch pinned to the bottom of the map: gold or Google's original colors */
-.map-switch { position: absolute; z-index: 2; left: 50%; bottom: 40px; transform: translateX(-50%); }
-.map-switch button { font: inherit; color: var(--fg); background: none; border: 0; cursor: pointer; padding: 9px 16px; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 8px rgba(0,0,0,.5); transition: background .2s, color .2s; white-space: nowrap; }
-.map-switch button:hover { background: rgba(255,255,255,.10); color: var(--gold-light); }
-.map-switch button[aria-pressed="true"] {
-  color: var(--gold-light);
-  background: linear-gradient(180deg, rgba(240,207,106,.42), rgba(192,138,42,.22));
-  box-shadow: inset 0 1px 0 rgba(255,246,196,.55), inset 0 0 0 1px rgba(248,231,160,.28);
-}
-/* on the light original map the clear glass needs a darker tint to stay legible */
-.map.is-original .map-switch { background-color: rgba(12,12,14,.62); border-color: rgba(255,255,255,.22); transition: background-color .5s; }
-.map-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.map iframe { display: block; width: 100%; height: 380px; border: 0; }
 .map figcaption { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 .map figcaption .ic { width: 20px; height: 20px; color: var(--gold); flex: none; }
 .map figcaption span { flex: 1; min-width: 0; }
@@ -314,13 +317,13 @@ footer span a:hover { color: var(--gold-light); }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 @media (max-width: 960px) {
-  .surfaces { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
 }
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
   .file-grid, .about, .contact { grid-template-columns: 1fr; }
-  .also { grid-template-columns: 1fr; gap: 16px; }
+  .portrait { max-width: 380px; }
+  .svc { grid-template-columns: 1fr; }
   /* on phones the glass bar floats at the bottom, in thumb reach */
   .nav { top: auto; right: auto; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); font-size: 13.5px; }
   .nav a { padding: 10px 12px; }
@@ -334,7 +337,17 @@ footer span a:hover { color: var(--gold-light); }
   .nav a { padding: 9px 9px; }
 }
 @media (max-width: 560px) {
-  .surfaces, .steps, .also ul, .row2 { grid-template-columns: 1fr; }
+  .svc li { grid-template-columns: 1fr; gap: 4px; padding: 16px 0; }
+  .gallery { columns: 2; column-gap: 10px; }
+  .shot { margin-bottom: 14px; }
+  .shot button { border-radius: 12px; }
+  .shot figcaption { font-size: 12.5px; }
+  .lb-inner { padding: 60px 12px 110px; }
+  .lb-prev, .lb-next { top: auto; bottom: 56px; margin-top: 0; }
+  .lb-prev { left: calc(50% - 60px); }
+  .lb-next { right: calc(50% - 60px); }
+  .lb-cap { bottom: 16px; }
+  .steps, .row2 { grid-template-columns: 1fr; }
   .hero { padding-block: 40px 56px; }
   section { padding-top: 72px; }
   /* 40px pill centred in the 4px rule + 72px header band at load */
@@ -360,11 +373,6 @@ footer span a:hover { color: var(--gold-light); }
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m22 7-10 6.5L2 7"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.2-7-11.7a7 7 0 0 1 14 0c0 5.5-7 11.7-7 11.7Z"/><circle cx="12" cy="9.8" r="2.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.8V12l3.6 2.2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7.5 12.5 3 3 6-7"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16.5v-4L5.3 7h13.4l2.3 5.5v4"/><path d="M3 12.5h18"/><path d="M9 16.5h6"/><circle cx="6.5" cy="16.8" r="2"/><circle cx="17.5" cy="16.8" r="2"/></symbol>
-  <symbol id="i-wrap" viewBox="0 0 24 24"><path d="M4 6h16l-1.5 5h-13z"/><path d="M12 11v9"/><path d="M9.5 20h5"/></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5h18"/><path d="M4.5 9.5V20h15V9.5"/><path d="M10 20v-6h4v6"/></symbol>
-  <symbol id="i-wall" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/></symbol>
 </svg>
 
 <div class="rule" aria-hidden="true"></div>
@@ -373,7 +381,7 @@ footer span a:hover { color: var(--gold-light); }
     <a class="brand" href="#inicio" aria-label="RS Comunicação Visual, início"><img src="img/logo-rs.webp" alt="RS Comunicação Visual" width="651" height="221"></a>
     <nav class="nav" aria-label="Seções">
       <a href="#servicos">Serviços</a>
-      <a href="#como-funciona"><span class="lg">Como funciona</span><span class="sm">Processo</span></a>
+      <a href="#trabalhos">Trabalhos</a>
       <a href="#sobre">Sobre</a>
       <a class="nav-cta" href="#contato">Orçamento</a>
     </nav>
@@ -422,46 +430,95 @@ footer span a:hover { color: var(--gold-light); }
   <section class="reveal" id="servicos">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">Especialidade</p>
-        <h2>Aplicação de adesivos em qualquer superfície</h2>
-        <p>Cada superfície pede um vinil e um jeito de aplicar. Carro tem curva, vidro mostra qualquer bolha e parede precisa estar preparada. É isso que garante um adesivo que dura.</p>
+        <p class="eyebrow">Serviços</p>
+        <h2>O que ele faz</h2>
+        <p>Do adesivo de porta à fachada inteira. Ele mesmo mede, prepara e aplica.</p>
       </div>
-      <div class="surfaces">
-        <article class="surface">
-          <svg class="ic"><use href="#i-car"/></svg>
-          <h3>Veículos</h3>
-          <p>Identificação de empresa, propaganda e frota em carros, utilitários e caminhões.</p>
-          <div class="spec">Vinil automotivo · recortado ou impresso</div>
-        </article>
-        <article class="surface">
-          <svg class="ic"><use href="#i-wrap"/></svg>
-          <h3>Envelopamento</h3>
-          <p>Troca de cor e proteção da pintura, no carro inteiro ou em partes como teto, capô e retrovisores.</p>
-          <div class="spec">Vinil de envelopamento</div>
-        </article>
-        <article class="surface">
-          <svg class="ic"><use href="#i-store"/></svg>
-          <h3>Vitrines e vidros</h3>
-          <p>Logo, horário de funcionamento, adesivo jateado para privacidade e perfurado para propaganda no vidro.</p>
-          <div class="spec">Jateado · perfurado · recortado</div>
-        </article>
-        <article class="surface">
-          <svg class="ic"><use href="#i-wall"/></svg>
-          <h3>Paredes e ambientes</h3>
-          <p>Adesivos decorativos e sinalização interna para lojas, escritórios e consultórios.</p>
-          <div class="spec">Vinil fosco ou brilho</div>
-        </article>
-      </div>
+      <ul class="svc">
+        <li><h3>Fachadas</h3><p>Adesivo e letreiro na frente da loja, de ponta a ponta.</p></li>
+        <li><h3>Vitrines e vidros</h3><p>Logo, adesivo jateado, perfurado e de data comemorativa.</p></li>
+        <li><h3>Letras e logos em relevo</h3><p>Em PVC, acrílico e MDF, para parede de recepção e fachada.</p></li>
+        <li><h3>Envelopamento</h3><p>Carro, geladeira, armário, ar-condicionado e outros móveis.</p></li>
+        <li><h3>Veículos</h3><p>Adesivo de empresa em carro, utilitário e caminhão.</p></li>
+        <li><h3>Paredes</h3><p>Adesivo decorativo e painel ilustrado em parede inteira.</p></li>
+        <li><h3>Placas e displays</h3><p>Placa de fachada, placa suspensa e display com QR code.</p></li>
+        <li><h3>Cartão de visita</h3><p>Arte e impressão, como o cartão lá em cima.</p></li>
+      </ul>
+    </div>
+  </section>
 
-      <div class="also">
-        <h3>Outros serviços</h3>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Fachadas</b><span>Comunicação da frente da loja, pensada para ser vista da rua.</span></div></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Letras em PVC expandido, acrílico e MDF</b><span>Letras e logos em relevo para paredes e recepções.</span></div></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Plotagens</b><span>Recorte em vinil para portas, vidros e sinalização.</span></div></li>
-          <li><svg class="ic"><use href="#i-check"/></svg><div><b>Cartão de visita</b><span>Criação e impressão, como o cartão aqui em cima.</span></div></li>
-        </ul>
+  <section class="reveal" id="trabalhos">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Trabalhos</p>
+        <h2>Alguns trabalhos</h2>
+        <p>Fotos e vídeos de serviços feitos em Erechim e região. Toque para ampliar.</p>
       </div>
+      <div class="gallery" id="galFeat">
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/20.webp" aria-label="Ampliar: Logo em relevo · Carmem Hair Salon"><img src="img/trabalhos/20-p.webp" alt="Logo em relevo · Carmem Hair Salon" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Carmem Hair Salon</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/38.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/38-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/26.webp" aria-label="Ampliar: Letras em fachada · Maia Alimentos"><img src="img/trabalhos/26-p.webp" alt="Letras em fachada · Maia Alimentos" loading="lazy" width="720" height="540"></button><figcaption>Letras em fachada · Maia Alimentos</figcaption></figure>
+        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v1.mp4" aria-label="Ver vídeo: Aplicação de adesivo em vitrine"><img src="img/trabalhos/v1-p.webp" alt="" loading="lazy" width="408" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Aplicação de adesivo em vitrine</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/28.webp" aria-label="Ampliar: Fachada · Nutri Clinic"><img src="img/trabalhos/28-p.webp" alt="Fachada · Nutri Clinic" loading="lazy" width="600" height="720"></button><figcaption>Fachada · Nutri Clinic</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/42.webp" aria-label="Ampliar: Geladeira envelopada"><img src="img/trabalhos/42-p.webp" alt="Geladeira envelopada" loading="lazy" width="406" height="720"></button><figcaption>Geladeira envelopada</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/12.webp" aria-label="Ampliar: Adesivo de parede ilustrado"><img src="img/trabalhos/12-p.webp" alt="Adesivo de parede ilustrado" loading="lazy" width="720" height="540"></button><figcaption>Adesivo de parede ilustrado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/53.webp" aria-label="Ampliar: Logo em relevo · Rosângela Colet Odontologia"><img src="img/trabalhos/53-p.webp" alt="Logo em relevo · Rosângela Colet Odontologia" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Rosângela Colet Odontologia</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/45.webp" aria-label="Ampliar: Fachada · Hair Manu"><img src="img/trabalhos/45-p.webp" alt="Fachada · Hair Manu" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Hair Manu</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/13.webp" aria-label="Ampliar: Fachada · Escolinha do Odair"><img src="img/trabalhos/13-p.webp" alt="Fachada · Escolinha do Odair" loading="lazy" width="720" height="405"></button><figcaption>Fachada · Escolinha do Odair</figcaption></figure>
+      </div>
+      <div class="gallery gal-more" id="galMore" hidden>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/01.webp" aria-label="Ampliar: Envelopamento de armário"><img src="img/trabalhos/01-p.webp" alt="Envelopamento de armário" loading="lazy" width="405" height="720"></button><figcaption>Envelopamento de armário</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/02.webp" aria-label="Ampliar: Envelopamento de armário"><img src="img/trabalhos/02-p.webp" alt="Envelopamento de armário" loading="lazy" width="406" height="720"></button><figcaption>Envelopamento de armário</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/03.webp" aria-label="Ampliar: Envelopamento de armário"><img src="img/trabalhos/03-p.webp" alt="Envelopamento de armário" loading="lazy" width="406" height="720"></button><figcaption>Envelopamento de armário</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/04.webp" aria-label="Ampliar: Envelopamento de armário"><img src="img/trabalhos/04-p.webp" alt="Envelopamento de armário" loading="lazy" width="405" height="720"></button><figcaption>Envelopamento de armário</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/05.webp" aria-label="Ampliar: Envelopamento de ar-condicionado"><img src="img/trabalhos/05-p.webp" alt="Envelopamento de ar-condicionado" loading="lazy" width="720" height="540"></button><figcaption>Envelopamento de ar-condicionado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/06.webp" aria-label="Ampliar: Logo em relevo · Victória Hair &amp; Business"><img src="img/trabalhos/06-p.webp" alt="Logo em relevo · Victória Hair &amp; Business" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Victória Hair &amp; Business</figcaption></figure>
+        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v2.mp4" aria-label="Ver vídeo: Logo em relevo dourado"><img src="img/trabalhos/v2-p.webp" alt="" loading="lazy" width="400" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Logo em relevo dourado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/07.webp" aria-label="Ampliar: Logo em relevo · Magali Cavagni"><img src="img/trabalhos/07-p.webp" alt="Logo em relevo · Magali Cavagni" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo · Magali Cavagni</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/08.webp" aria-label="Ampliar: Faixa jateada em divisória de vidro"><img src="img/trabalhos/08-p.webp" alt="Faixa jateada em divisória de vidro" loading="lazy" width="540" height="720"></button><figcaption>Faixa jateada em divisória de vidro</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/09.webp" aria-label="Ampliar: Logo em relevo · Victória Hair &amp; Business"><img src="img/trabalhos/09-p.webp" alt="Logo em relevo · Victória Hair &amp; Business" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo · Victória Hair &amp; Business</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/10.webp" aria-label="Ampliar: Logo em relevo · Ecotecloss Contabilidade"><img src="img/trabalhos/10-p.webp" alt="Logo em relevo · Ecotecloss Contabilidade" loading="lazy" width="720" height="540"></button><figcaption>Logo em relevo · Ecotecloss Contabilidade</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/11.webp" aria-label="Ampliar: Adesivo de parede ilustrado"><img src="img/trabalhos/11-p.webp" alt="Adesivo de parede ilustrado" loading="lazy" width="720" height="540"></button><figcaption>Adesivo de parede ilustrado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/14.webp" aria-label="Ampliar: Fachada · Escolinha do Odair"><img src="img/trabalhos/14-p.webp" alt="Fachada · Escolinha do Odair" loading="lazy" width="405" height="720"></button><figcaption>Fachada · Escolinha do Odair</figcaption></figure>
+        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v3.mp4" aria-label="Ver vídeo: Retirada da máscara do adesivo recortado"><img src="img/trabalhos/v3-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Retirada da máscara do adesivo recortado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/15.webp" aria-label="Ampliar: Adesivo jateado em porta de vidro · Ecosul"><img src="img/trabalhos/15-p.webp" alt="Adesivo jateado em porta de vidro · Ecosul" loading="lazy" width="405" height="720"></button><figcaption>Adesivo jateado em porta de vidro · Ecosul</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/16.webp" aria-label="Ampliar: Adesivo de vitrine · Dia das Mães"><img src="img/trabalhos/16-p.webp" alt="Adesivo de vitrine · Dia das Mães" loading="lazy" width="540" height="720"></button><figcaption>Adesivo de vitrine · Dia das Mães</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/17.webp" aria-label="Ampliar: Logo em relevo dourado"><img src="img/trabalhos/17-p.webp" alt="Logo em relevo dourado" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo dourado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/18.webp" aria-label="Ampliar: Logo em relevo · Carmem Hair Salon"><img src="img/trabalhos/18-p.webp" alt="Logo em relevo · Carmem Hair Salon" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Carmem Hair Salon</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/19.webp" aria-label="Ampliar: Logo em acrílico espelhado"><img src="img/trabalhos/19-p.webp" alt="Logo em acrílico espelhado" loading="lazy" width="324" height="720"></button><figcaption>Logo em acrílico espelhado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/21.webp" aria-label="Ampliar: Fachada de loja"><img src="img/trabalhos/21-p.webp" alt="Fachada de loja" loading="lazy" width="324" height="720"></button><figcaption>Fachada de loja</figcaption></figure>
+        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v4.mp4" aria-label="Ver vídeo: Retirada da máscara do adesivo recortado"><img src="img/trabalhos/v4-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Retirada da máscara do adesivo recortado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/22.webp" aria-label="Ampliar: Fachada de consultório"><img src="img/trabalhos/22-p.webp" alt="Fachada de consultório" loading="lazy" width="540" height="720"></button><figcaption>Fachada de consultório</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/24.webp" aria-label="Ampliar: Letras em placa de pedra · escritório de advocacia"><img src="img/trabalhos/24-p.webp" alt="Letras em placa de pedra · escritório de advocacia" loading="lazy" width="324" height="720"></button><figcaption>Letras em placa de pedra · escritório de advocacia</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/25.webp" aria-label="Ampliar: Placa · Graziela"><img src="img/trabalhos/25-p.webp" alt="Placa · Graziela" loading="lazy" width="324" height="720"></button><figcaption>Placa · Graziela</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/27.webp" aria-label="Ampliar: Letras em fachada · Maia Alimentos"><img src="img/trabalhos/27-p.webp" alt="Letras em fachada · Maia Alimentos" loading="lazy" width="540" height="720"></button><figcaption>Letras em fachada · Maia Alimentos</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/29.webp" aria-label="Ampliar: Logo na recepção · Nutri Clinic"><img src="img/trabalhos/29-p.webp" alt="Logo na recepção · Nutri Clinic" loading="lazy" width="720" height="540"></button><figcaption>Logo na recepção · Nutri Clinic</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/30.webp" aria-label="Ampliar: Placa suspensa · Requinte"><img src="img/trabalhos/30-p.webp" alt="Placa suspensa · Requinte" loading="lazy" width="493" height="720"></button><figcaption>Placa suspensa · Requinte</figcaption></figure>
+        <figure class="shot wide is-video"><button type="button" data-video="img/trabalhos/v5.mp4" aria-label="Ver vídeo: Adesivos recortados"><img src="img/trabalhos/v5-p.webp" alt="" loading="lazy" width="720" height="406"><span class="play" aria-hidden="true"></span></button><figcaption>Adesivos recortados</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/31.webp" aria-label="Ampliar: Fachada · Requinte"><img src="img/trabalhos/31-p.webp" alt="Fachada · Requinte" loading="lazy" width="421" height="720"></button><figcaption>Fachada · Requinte</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/32.webp" aria-label="Ampliar: Display com QR code · Bicholândia"><img src="img/trabalhos/32-p.webp" alt="Display com QR code · Bicholândia" loading="lazy" width="405" height="720"></button><figcaption>Display com QR code · Bicholândia</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/33.webp" aria-label="Ampliar: Display com QR code · Bicholândia"><img src="img/trabalhos/33-p.webp" alt="Display com QR code · Bicholândia" loading="lazy" width="415" height="720"></button><figcaption>Display com QR code · Bicholândia</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/34.webp" aria-label="Ampliar: Fachada · Cabana do Vale"><img src="img/trabalhos/34-p.webp" alt="Fachada · Cabana do Vale" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Cabana do Vale</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/35.webp" aria-label="Ampliar: Adesivo em muro"><img src="img/trabalhos/35-p.webp" alt="Adesivo em muro" loading="lazy" width="720" height="540"></button><figcaption>Adesivo em muro</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/36.webp" aria-label="Ampliar: Fachada · Cabana do Vale"><img src="img/trabalhos/36-p.webp" alt="Fachada · Cabana do Vale" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Cabana do Vale</figcaption></figure>
+        <figure class="shot wide is-video"><button type="button" data-video="img/trabalhos/v6.mp4" aria-label="Ver vídeo: Fachada de consultório"><img src="img/trabalhos/v6-p.webp" alt="" loading="lazy" width="720" height="406"><span class="play" aria-hidden="true"></span></button><figcaption>Fachada de consultório</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/37.webp" aria-label="Ampliar: Aplicação na fachada · Pizza Toy"><img src="img/trabalhos/37-p.webp" alt="Aplicação na fachada · Pizza Toy" loading="lazy" width="720" height="540"></button><figcaption>Aplicação na fachada · Pizza Toy</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/39.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/39-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/40.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/40-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/41.webp" aria-label="Ampliar: Geladeira antes do envelopamento"><img src="img/trabalhos/41-p.webp" alt="Geladeira antes do envelopamento" loading="lazy" width="406" height="720"></button><figcaption>Geladeira antes do envelopamento</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/43.webp" aria-label="Ampliar: Letreiro · Templo Madre Tereza"><img src="img/trabalhos/43-p.webp" alt="Letreiro · Templo Madre Tereza" loading="lazy" width="540" height="720"></button><figcaption>Letreiro · Templo Madre Tereza</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/44.webp" aria-label="Ampliar: Fachada · Hair Manu"><img src="img/trabalhos/44-p.webp" alt="Fachada · Hair Manu" loading="lazy" width="324" height="720"></button><figcaption>Fachada · Hair Manu</figcaption></figure>
+        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v7.mp4" aria-label="Ver vídeo: Logo em acrílico espelhado dourado"><img src="img/trabalhos/v7-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Logo em acrílico espelhado dourado</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/46.webp" aria-label="Ampliar: Adesivo em porta · Atual Car"><img src="img/trabalhos/46-p.webp" alt="Adesivo em porta · Atual Car" loading="lazy" width="540" height="720"></button><figcaption>Adesivo em porta · Atual Car</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/47.webp" aria-label="Ampliar: Logo em parede · Torre"><img src="img/trabalhos/47-p.webp" alt="Logo em parede · Torre" loading="lazy" width="324" height="720"></button><figcaption>Logo em parede · Torre</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/48.webp" aria-label="Ampliar: Fachada de consultório"><img src="img/trabalhos/48-p.webp" alt="Fachada de consultório" loading="lazy" width="540" height="720"></button><figcaption>Fachada de consultório</figcaption></figure>
+        <figure class="shot wide"><button type="button" data-full="img/trabalhos/49.webp" aria-label="Ampliar: Aplicação em fachada"><img src="img/trabalhos/49-p.webp" alt="Aplicação em fachada" loading="lazy" width="720" height="540"></button><figcaption>Aplicação em fachada</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/50.webp" aria-label="Ampliar: Fachada · GL Fibra"><img src="img/trabalhos/50-p.webp" alt="Fachada · GL Fibra" loading="lazy" width="540" height="720"></button><figcaption>Fachada · GL Fibra</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/51.webp" aria-label="Ampliar: Vitrine adesivada · GL Fibra"><img src="img/trabalhos/51-p.webp" alt="Vitrine adesivada · GL Fibra" loading="lazy" width="540" height="720"></button><figcaption>Vitrine adesivada · GL Fibra</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/52.webp" aria-label="Ampliar: Placa de fachada · VS"><img src="img/trabalhos/52-p.webp" alt="Placa de fachada · VS" loading="lazy" width="540" height="720"></button><figcaption>Placa de fachada · VS</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/54.webp" aria-label="Ampliar: Placa suspensa"><img src="img/trabalhos/54-p.webp" alt="Placa suspensa" loading="lazy" width="324" height="720"></button><figcaption>Placa suspensa</figcaption></figure>
+      </div>
+      <div class="more-bar"><button type="button" class="btn btn-line" id="moreBtn" aria-expanded="false" aria-controls="galMore">Ver mais trabalhos (50)</button></div>
     </div>
   </section>
 
@@ -485,12 +542,12 @@ footer span a:hover { color: var(--gold-light); }
       <div class="sec-head">
         <p class="eyebrow">Arquivo da arte</p>
         <h2>Sua logo pronta para aplicar em qualquer tamanho</h2>
-        <p>Muita gente só tem a logo em foto ou print do celular. Ampliada para um carro ou uma vitrine, ela fica serrilhada e borrada. Para resolver isso, a RS trabalha com um designer parceiro, que redesenha a logo em vetor ou cria a arte do zero para quem ainda não tem. Veja a diferença na própria logo da RS.</p>
+        <p>Logo em foto ou print de celular fica borrada quando é ampliada. Um designer parceiro redesenha a logo em vetor, ou cria a arte do zero para quem ainda não tem.</p>
       </div>
       <div class="file-grid">
         <div class="stage" id="stage">
           <div class="art">
-            <canvas id="px" aria-label="Logo RS em baixa resolução, pixelada"></canvas>
+            <canvas id="px" aria-label="Logo RS em baixa resolução, borrada"></canvas>
             <img id="hdLogo" src="img/logo-rs.webp" alt="Logo RS Comunicação Visual em alta definição" width="651" height="221">
             <div class="scan" id="scan"></div>
           </div>
@@ -499,8 +556,8 @@ footer span a:hover { color: var(--gold-light); }
         <div class="file-side">
           <dl class="readout" aria-live="polite">
             <div><dt>Arquivo</dt><dd id="rFile">print-do-whatsapp.jpg</dd></div>
-            <div><dt>Resolução</dt><dd id="rSize">65 × 22 px</dd></div>
-            <div><dt>Ampliado</dt><dd id="rBig">Serrilhado e sem definição</dd></div>
+            <div><dt>Resolução</dt><dd id="rSize">120 × 41 px</dd></div>
+            <div><dt>Ampliado</dt><dd id="rBig">Borrado</dd></div>
             <div><dt>Pronto pra aplicar</dt><dd id="rOk">Não</dd></div>
           </dl>
           <button class="btn btn-line" id="vecBtn" aria-pressed="false">Vetorizar</button>
@@ -516,11 +573,13 @@ footer span a:hover { color: var(--gold-light); }
         <h2>Robelei Santos</h2>
       </div>
       <div class="about">
-        <div>
+        <figure class="portrait"><img src="img/robelei.webp" alt="Robelei Santos" width="900" height="1080" loading="lazy"></figure>
+        <div class="about-body">
+          <div class="about-text">
           <p>A RS Comunicação Visual é o trabalho de Robelei Santos, que atua há 25 anos com comunicação visual. O atendimento é direto com quem mede, produz e aplica, então o que foi combinado no orçamento é o que vai para o carro, a vitrine ou a parede.</p>
           <p>Atende comércios, prestadores de serviço e quem quer identificar o próprio veículo, de um adesivo de porta a uma fachada completa.</p>
           <p>O endereço físico é o da ZR Comunicação Visual, empresa parceira, na Rua Princesa Isabel, no Centro de Erechim.</p>
-        </div>
+          </div>
         <dl class="facts">
           <div><dt>Responsável</dt><dd>Robelei Santos</dd></div>
           <div><dt>Especialidade</dt><dd>Aplicação de adesivos</dd></div>
@@ -531,6 +590,21 @@ footer span a:hover { color: var(--gold-light); }
           <div><dt>Atendimento</dt><dd>WhatsApp, Instagram e e-mail</dd></div>
           <div><dt>Região</dt><dd>Erechim e região · RS</dd></div>
         </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos: só publicar com falas reais de clientes (nome e o que disseram, com autorização).
+       Para ativar, troque os exemplos abaixo e remova o atributo hidden da seção. -->
+  <section class="reveal" id="depoimentos" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Depoimentos</p>
+        <h2>Quem já contratou</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote"><blockquote><p>TEXTO DO DEPOIMENTO</p></blockquote><figcaption><b>NOME DO CLIENTE</b><span>EMPRESA · CIDADE</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -596,12 +670,7 @@ footer span a:hover { color: var(--gold-light); }
         </form>
       </div>
       <figure class="map">
-        <div class="frame"><iframe src="https://maps.google.com/maps?q=R.%20Princesa%20Isabel%2C%20148%20-%20Centro%2C%20Erechim%20-%20RS%2C%2099700-222&amp;z=16&amp;output=embed" title="Mapa: R. Princesa Isabel, 148, Centro, Erechim" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-          <div class="map-switch" role="group" aria-label="Cor do mapa">
-            <button type="button" data-map="gold" aria-pressed="true">Dourado</button>
-            <button type="button" data-map="original" aria-pressed="false">Original</button>
-          </div>
-        </div>
+        <iframe src="https://maps.google.com/maps?q=R.%20Princesa%20Isabel%2C%20148%20-%20Centro%2C%20Erechim%20-%20RS%2C%2099700-222&amp;z=16&amp;output=embed" title="Mapa: R. Princesa Isabel, 148, Centro, Erechim" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         <figcaption><svg class="ic"><use href="#i-pin"/></svg><span>ZR Comunicação Visual · R. Princesa Isabel, 148 · Centro, Erechim – RS</span><a href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Princesa%20Isabel%2C%20148%20-%20Centro%2C%20Erechim%20-%20RS%2C%2099700-222" target="_blank" rel="noopener">Abrir no Maps</a></figcaption>
       </figure>
     </div>
@@ -617,9 +686,78 @@ footer span a:hover { color: var(--gold-light); }
   </div>
 </footer>
 
+<dialog class="lb" id="lb" aria-label="Trabalho ampliado">
+  <div class="lb-inner" id="lbInner">
+    <div class="lb-media" id="lbMedia"></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* work gallery: "ver mais" toggle and a lightbox with arrows, keys and swipe */
+(function () {
+  var more = document.getElementById('galMore'), moreBtn = document.getElementById('moreBtn');
+  var lb = document.getElementById('lb'), media = document.getElementById('lbMedia'), cap = document.getElementById('lbCap');
+  if (!more || !lb) return;
+  var label = moreBtn.textContent;
+  moreBtn.addEventListener('click', function () {
+    var open = more.hidden;
+    more.hidden = !open;
+    moreBtn.setAttribute('aria-expanded', String(open));
+    moreBtn.textContent = open ? 'Mostrar menos' : label;
+    if (!open) document.getElementById('trabalhos').scrollIntoView({ block: 'start' });
+  });
+
+  var list = [], idx = 0;
+  function visible() {
+    return Array.prototype.filter.call(document.querySelectorAll('#trabalhos .shot button'), function (b) { return !b.closest('[hidden]'); });
+  }
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var b = list[idx], fig = b.closest('figure');
+    media.textContent = '';
+    if (b.dataset.video) {
+      var v = document.createElement('video');
+      v.src = b.dataset.video; v.poster = b.querySelector('img').src;
+      v.controls = true; v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+      media.appendChild(v);
+    } else {
+      var img = document.createElement('img');
+      img.src = b.dataset.full; img.alt = b.querySelector('img').alt;
+      media.appendChild(img);
+    }
+    cap.textContent = fig.querySelector('figcaption').textContent + '  ·  ' + (idx + 1) + ' de ' + list.length;
+  }
+  document.getElementById('trabalhos').addEventListener('click', function (e) {
+    var b = e.target.closest('.shot button');
+    if (!b) return;
+    list = visible();
+    show(list.indexOf(b));
+    document.documentElement.style.overflow = 'hidden';
+    lb.showModal();
+  });
+  lb.addEventListener('close', function () { media.textContent = ''; document.documentElement.style.overflow = ''; });
+  document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
+  document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lbInner') lb.close(); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50 && !e.target.closest('video')) show(idx + (dx < 0 ? 1 : -1));
+  });
+})();
+
 /* 25-year seal counts up from 0 as the hero comes in */
 (function () {
   var el = document.getElementById('yearsNum');
@@ -634,22 +772,6 @@ footer span a:hover { color: var(--gold-light); }
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
-})();
-
-/* map color switch: gold (default) or Google's original colors; remembered per visitor */
-(function () {
-  var map = document.querySelector('.map');
-  if (!map) return;
-  var btns = map.querySelectorAll('.map-switch button');
-  function set(mode, save) {
-    map.classList.toggle('is-original', mode === 'original');
-    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.map === mode)); });
-    if (save) { try { localStorage.setItem('rs-map', mode); } catch (e) {} }
-  }
-  var saved = null;
-  try { saved = localStorage.getItem('rs-map'); } catch (e) {}
-  if (saved === 'original') set('original', false);
-  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.map, true); }); });
 })();
 
 (function () {
@@ -834,7 +956,7 @@ footer span a:hover { color: var(--gold-light); }
   var px = document.getElementById('px');
   var hd = document.getElementById('hdLogo');
   function drawPixel() {
-    var w = 65, h = 22;
+    var w = 120, h = 41;
     px.width = w; px.height = h;
     var c = px.getContext('2d');
     c.fillStyle = '#050506'; c.fillRect(0, 0, w, h);
@@ -843,7 +965,7 @@ footer span a:hover { color: var(--gold-light); }
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (var i = 0; i < d.length; i += 4) {
       var lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
-      var n = (rnd() - .5) * (lum > 30 ? 60 : 18);
+      var n = (rnd() - .5) * (lum > 30 ? 26 : 8);
       d[i] = Math.max(0, Math.min(255, d[i] + n));
       d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n * .85));
       d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n * .5));
@@ -857,23 +979,12 @@ footer span a:hover { color: var(--gold-light); }
   var tag = document.getElementById('tag');
   var r = { file: document.getElementById('rFile'), size: document.getElementById('rSize'), big: document.getElementById('rBig'), ok: document.getElementById('rOk') };
   var states = {
-    lo: { file: 'print-do-whatsapp.jpg', size: '65 × 22 px', big: 'Serrilhado e sem definição', ok: 'Não', btn: 'Vetorizar' },
-    hi: { file: 'logo-rs-vetor.pdf', size: 'Vetor, sem limite de tamanho', big: 'Contorno nítido em qualquer medida', ok: 'Sim, de adesivo de porta a fachada', btn: 'Ver o arquivo original' }
+    lo: { file: 'print-do-whatsapp.jpg', size: '120 × 41 px', big: 'Borrado', ok: 'Não', btn: 'Vetorizar' },
+    hi: { file: 'logo-rs-vetor.pdf', size: 'Vetor', big: 'Nítido em qualquer tamanho', ok: 'Sim', btn: 'Ver o arquivo original' }
   };
-  // One sweep drives everything: left of the beam is the new file, right of it the old
-  // one, and each readout line is rewritten letter by letter at the same pace.
+  // a plain wipe; the readout switches halfway through
   var scan = document.getElementById('scan');
-  var GLYPHS = '░▒▓#/\\<>01';
   var isHd = false, sweeping = false;
-  function mix(from, to, p) {
-    var n = Math.max(from.length, to.length), cut = Math.floor(p * (n + 3)), out = '';
-    for (var i = 0; i < n; i++) {
-      if (i < cut - 3) out += esc(to.charAt(i));
-      else if (i < cut) out += '<span class="glyph">' + esc(GLYPHS.charAt((Math.random() * GLYPHS.length) | 0)) + '</span>';
-      else out += esc(from.charAt(i));
-    }
-    return out;
-  }
   function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function frame(p, toHd, a, b) {
     var pct = (p * 100).toFixed(2) + '%', rest = ((1 - p) * 100).toFixed(2) + '%';
@@ -882,7 +993,7 @@ footer span a:hover { color: var(--gold-light); }
     (toHd ? px : hd).style.clipPath = 'inset(0 0 0 ' + pct + ')';
     scan.style.left = pct;
     ['file', 'size', 'big', 'ok'].forEach(function (k) {
-      r[k].innerHTML = p >= 1 ? esc(b[k]) : mix(a[k], b[k], p);
+      r[k].innerHTML = esc(p < .5 ? a[k] : b[k]);
     });
     tag.textContent = p < .5 ? a.file : b.file;
     r.ok.classList.toggle('ok', toHd ? p > .9 : false);
@@ -897,7 +1008,7 @@ footer span a:hover { color: var(--gold-light); }
     vecBtn.textContent = b.btn;
     if (reduce) { frame(1, toHd, a, b); return; }
     sweeping = true; scan.classList.add('on');
-    var t0 = performance.now(), dur = 1500;
+    var t0 = performance.now(), dur = 900;
     (function step(now) {
       var t = Math.min(1, (now - t0) / dur);
       var p = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // ease in-out
