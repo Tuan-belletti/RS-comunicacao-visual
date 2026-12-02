@@ -57,6 +57,8 @@ a { color: inherit; }
 .nav, .brand {
   position: fixed; z-index: 30; top: 16px;
   right: max(clamp(20px, 4vw, 64px), calc((100% - 1560px) / 2 + clamp(20px, 4vw, 64px)));
+}
+.nav, .brand, .map-switch {
   display: flex; align-items: center; gap: 2px; padding: 5px;
   font-size: 14px; font-weight: 600;
   border-radius: 999px;
@@ -252,8 +254,22 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 .link .txt .note { display: block; margin-top: 3px; font-weight: 400; font-size: 13.5px; color: var(--muted); }
 .map { margin: 32px 0 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--panel); }
 .map .frame { position: relative; isolation: isolate; }
-.map iframe { display: block; width: 100%; height: 380px; border: 0; filter: grayscale(1) invert(.94) contrast(1.15) brightness(1.05); }
-.map .frame::after { content: ""; position: absolute; inset: 0; background: var(--gold); mix-blend-mode: multiply; pointer-events: none; }
+.map iframe { display: block; width: 100%; height: 380px; border: 0; filter: grayscale(1) invert(.94) contrast(1.15) brightness(1.05); transition: filter .5s ease; }
+.map .frame::after { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--gold); mix-blend-mode: multiply; pointer-events: none; transition: opacity .5s ease; }
+.map.is-original iframe { filter: none; }
+.map.is-original .frame::after { opacity: 0; }
+/* glass switch pinned to the bottom of the map: gold or Google's original colors */
+.map-switch { position: absolute; z-index: 2; left: 50%; bottom: 40px; transform: translateX(-50%); }
+.map-switch button { font: inherit; color: var(--fg); background: none; border: 0; cursor: pointer; padding: 9px 16px; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,.75), 0 0 8px rgba(0,0,0,.5); transition: background .2s, color .2s; white-space: nowrap; }
+.map-switch button:hover { background: rgba(255,255,255,.10); color: var(--gold-light); }
+.map-switch button[aria-pressed="true"] {
+  color: var(--gold-light);
+  background: linear-gradient(180deg, rgba(240,207,106,.42), rgba(192,138,42,.22));
+  box-shadow: inset 0 1px 0 rgba(255,246,196,.55), inset 0 0 0 1px rgba(248,231,160,.28);
+}
+/* on the light original map the clear glass needs a darker tint to stay legible */
+.map.is-original .map-switch { background-color: rgba(12,12,14,.62); border-color: rgba(255,255,255,.22); transition: background-color .5s; }
+.map-switch button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .map figcaption { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
 .map figcaption .ic { width: 20px; height: 20px; color: var(--gold); flex: none; }
 .map figcaption span { flex: 1; min-width: 0; }
@@ -569,7 +585,12 @@ footer span a:hover { color: var(--gold-light); }
         </form>
       </div>
       <figure class="map">
-        <div class="frame"><iframe src="https://maps.google.com/maps?q=R.%20Princesa%20Isabel%2C%20148%20-%20Centro%2C%20Erechim%20-%20RS%2C%2099700-222&amp;z=16&amp;output=embed" title="Mapa: R. Princesa Isabel, 148, Centro, Erechim" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <div class="frame"><iframe src="https://maps.google.com/maps?q=R.%20Princesa%20Isabel%2C%20148%20-%20Centro%2C%20Erechim%20-%20RS%2C%2099700-222&amp;z=16&amp;output=embed" title="Mapa: R. Princesa Isabel, 148, Centro, Erechim" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <div class="map-switch" role="group" aria-label="Cor do mapa">
+            <button type="button" data-map="gold" aria-pressed="true">Dourado</button>
+            <button type="button" data-map="original" aria-pressed="false">Original</button>
+          </div>
+        </div>
         <figcaption><svg class="ic"><use href="#i-pin"/></svg><span>ZR Comunicação Visual · R. Princesa Isabel, 148 · Centro, Erechim – RS</span><a href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Princesa%20Isabel%2C%20148%20-%20Centro%2C%20Erechim%20-%20RS%2C%2099700-222" target="_blank" rel="noopener">Abrir no Maps</a></figcaption>
       </figure>
     </div>
@@ -588,6 +609,22 @@ footer span a:hover { color: var(--gold-light); }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* map color switch: gold (default) or Google's original colors; remembered per visitor */
+(function () {
+  var map = document.querySelector('.map');
+  if (!map) return;
+  var btns = map.querySelectorAll('.map-switch button');
+  function set(mode, save) {
+    map.classList.toggle('is-original', mode === 'original');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.map === mode)); });
+    if (save) { try { localStorage.setItem('rs-map', mode); } catch (e) {} }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('rs-map'); } catch (e) {}
+  if (saved === 'original') set('original', false);
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.map, true); }); });
+})();
+
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
