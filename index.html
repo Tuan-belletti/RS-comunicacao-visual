@@ -218,10 +218,20 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 
 /* work gallery: masonry columns, featured first, the rest behind a button */
 .gallery { columns: 3 240px; column-gap: 14px; }
-.gal-more { margin-top: 14px; }
+.gallery [data-extra] { display: none; }
+/* with JS the figures are dealt into the shortest column, so the columns stay level */
+.gallery.masonry { columns: auto; display: flex; gap: 14px; align-items: flex-start; }
+.gallery.masonry [data-extra] { display: block; }
+.gcol { flex: 1 1 0; min-width: 0; }
+.shot.enter { animation: shotIn .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0ms); }
+@keyframes shotIn { from { opacity: 0; transform: translateY(22px) scale(.97); } }
+/* soft shimmer while a photo is still downloading */
+.shot.loading button { background: linear-gradient(100deg, var(--panel) 30%, var(--panel-2) 50%, var(--panel) 70%) 0 0 / 300% 100%; animation: shimmer 1.4s linear infinite; }
+.shot.loading img { opacity: 0; }
+@keyframes shimmer { to { background-position: -150% 0; } }
 .shot { break-inside: avoid; margin: 0 0 18px; }
 .shot button { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); cursor: zoom-in; }
-.shot img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.shot img { display: block; width: 100%; height: auto; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
 .shot button:hover img { transform: scale(1.03); }
 .shot button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .shot figcaption { margin-top: 8px; padding-inline: 2px; font-size: 13.5px; color: var(--muted); }
@@ -361,6 +371,7 @@ footer span a:hover { color: var(--gold-light); }
   .ba-frame { aspect-ratio: 4 / 5; }
   .gal-title { margin-top: 44px; }
   .gallery { columns: 2; column-gap: 10px; }
+  .gallery.masonry { gap: 10px; }
   .shot { margin-bottom: 14px; }
   .shot button { border-radius: 12px; }
   .shot figcaption { font-size: 12.5px; }
@@ -507,9 +518,10 @@ footer span a:hover { color: var(--gold-light); }
         </figure>
       </div>
       <h3 class="gal-title">Mais trabalhos</h3>
-      <div class="gallery" id="galFeat">
+      <div class="gallery" id="gallery">
         <figure class="shot tall"><button type="button" data-full="img/trabalhos/20.webp" aria-label="Ampliar: Logo em relevo · Carmem Hair Salon"><img src="img/trabalhos/20-p.webp" alt="Logo em relevo · Carmem Hair Salon" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Carmem Hair Salon</figcaption></figure>
         <figure class="shot tall"><button type="button" data-full="img/trabalhos/38.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/38-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
+        <figure class="shot tall"><button type="button" data-full="img/trabalhos/30.webp" aria-label="Ampliar: Placa suspensa · Requinte"><img src="img/trabalhos/30-p.webp" alt="Placa suspensa · Requinte" loading="lazy" width="493" height="720"></button><figcaption>Placa suspensa · Requinte</figcaption></figure>
         <figure class="shot wide"><button type="button" data-full="img/trabalhos/26.webp" aria-label="Ampliar: Letras em fachada · Maia Alimentos"><img src="img/trabalhos/26-p.webp" alt="Letras em fachada · Maia Alimentos" loading="lazy" width="720" height="540"></button><figcaption>Letras em fachada · Maia Alimentos</figcaption></figure>
         <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v1.mp4" aria-label="Ver vídeo: Aplicação de adesivo em vitrine"><img src="img/trabalhos/v1-p.webp" alt="" loading="lazy" width="408" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Aplicação de adesivo em vitrine</figcaption></figure>
         <figure class="shot tall"><button type="button" data-full="img/trabalhos/28.webp" aria-label="Ampliar: Fachada · Nutri Clinic"><img src="img/trabalhos/28-p.webp" alt="Fachada · Nutri Clinic" loading="lazy" width="600" height="720"></button><figcaption>Fachada · Nutri Clinic</figcaption></figure>
@@ -518,54 +530,51 @@ footer span a:hover { color: var(--gold-light); }
         <figure class="shot tall"><button type="button" data-full="img/trabalhos/45.webp" aria-label="Ampliar: Fachada · Hair Manu"><img src="img/trabalhos/45-p.webp" alt="Fachada · Hair Manu" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Hair Manu</figcaption></figure>
         <figure class="shot wide"><button type="button" data-full="img/trabalhos/13.webp" aria-label="Ampliar: Fachada · Escolinha do Odair"><img src="img/trabalhos/13-p.webp" alt="Fachada · Escolinha do Odair" loading="lazy" width="720" height="405"></button><figcaption>Fachada · Escolinha do Odair</figcaption></figure>
         <figure class="shot tall"><button type="button" data-full="img/trabalhos/51.webp" aria-label="Ampliar: Vitrine adesivada · GL Fibra"><img src="img/trabalhos/51-p.webp" alt="Vitrine adesivada · GL Fibra" loading="lazy" width="540" height="720"></button><figcaption>Vitrine adesivada · GL Fibra</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/05.webp" aria-label="Ampliar: Envelopamento de ar-condicionado"><img src="img/trabalhos/05-p.webp" alt="Envelopamento de ar-condicionado" loading="lazy" width="720" height="540"></button><figcaption>Envelopamento de ar-condicionado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/06.webp" aria-label="Ampliar: Logo em relevo · Victória Hair &amp; Business"><img src="img/trabalhos/06-p.webp" alt="Logo em relevo · Victória Hair &amp; Business" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Victória Hair &amp; Business</figcaption></figure>
+        <figure data-extra class="shot tall is-video"><button type="button" data-video="img/trabalhos/v2.mp4" aria-label="Ver vídeo: Logo em relevo dourado"><img src="img/trabalhos/v2-p.webp" alt="" loading="lazy" width="400" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Logo em relevo dourado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/07.webp" aria-label="Ampliar: Logo em relevo · Magali Cavagni"><img src="img/trabalhos/07-p.webp" alt="Logo em relevo · Magali Cavagni" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo · Magali Cavagni</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/08.webp" aria-label="Ampliar: Faixa jateada em divisória de vidro"><img src="img/trabalhos/08-p.webp" alt="Faixa jateada em divisória de vidro" loading="lazy" width="540" height="720"></button><figcaption>Faixa jateada em divisória de vidro</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/09.webp" aria-label="Ampliar: Logo em relevo · Victória Hair &amp; Business"><img src="img/trabalhos/09-p.webp" alt="Logo em relevo · Victória Hair &amp; Business" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo · Victória Hair &amp; Business</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/10.webp" aria-label="Ampliar: Logo em relevo · Ecotecloss Contabilidade"><img src="img/trabalhos/10-p.webp" alt="Logo em relevo · Ecotecloss Contabilidade" loading="lazy" width="720" height="540"></button><figcaption>Logo em relevo · Ecotecloss Contabilidade</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/11.webp" aria-label="Ampliar: Adesivo de parede ilustrado"><img src="img/trabalhos/11-p.webp" alt="Adesivo de parede ilustrado" loading="lazy" width="720" height="540"></button><figcaption>Adesivo de parede ilustrado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/14.webp" aria-label="Ampliar: Fachada · Escolinha do Odair"><img src="img/trabalhos/14-p.webp" alt="Fachada · Escolinha do Odair" loading="lazy" width="405" height="720"></button><figcaption>Fachada · Escolinha do Odair</figcaption></figure>
+        <figure data-extra class="shot tall is-video"><button type="button" data-video="img/trabalhos/v3.mp4" aria-label="Ver vídeo: Retirada da máscara do adesivo recortado"><img src="img/trabalhos/v3-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Retirada da máscara do adesivo recortado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/15.webp" aria-label="Ampliar: Adesivo jateado em porta de vidro · Ecosul"><img src="img/trabalhos/15-p.webp" alt="Adesivo jateado em porta de vidro · Ecosul" loading="lazy" width="405" height="720"></button><figcaption>Adesivo jateado em porta de vidro · Ecosul</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/16.webp" aria-label="Ampliar: Adesivo de vitrine · Dia das Mães"><img src="img/trabalhos/16-p.webp" alt="Adesivo de vitrine · Dia das Mães" loading="lazy" width="540" height="720"></button><figcaption>Adesivo de vitrine · Dia das Mães</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/17.webp" aria-label="Ampliar: Logo em relevo dourado"><img src="img/trabalhos/17-p.webp" alt="Logo em relevo dourado" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo dourado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/18.webp" aria-label="Ampliar: Logo em relevo · Carmem Hair Salon"><img src="img/trabalhos/18-p.webp" alt="Logo em relevo · Carmem Hair Salon" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Carmem Hair Salon</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/19.webp" aria-label="Ampliar: Logo em acrílico espelhado"><img src="img/trabalhos/19-p.webp" alt="Logo em acrílico espelhado" loading="lazy" width="324" height="720"></button><figcaption>Logo em acrílico espelhado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/21.webp" aria-label="Ampliar: Fachada de loja"><img src="img/trabalhos/21-p.webp" alt="Fachada de loja" loading="lazy" width="324" height="720"></button><figcaption>Fachada de loja</figcaption></figure>
+        <figure data-extra class="shot tall is-video"><button type="button" data-video="img/trabalhos/v4.mp4" aria-label="Ver vídeo: Retirada da máscara do adesivo recortado"><img src="img/trabalhos/v4-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Retirada da máscara do adesivo recortado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/22.webp" aria-label="Ampliar: Fachada de consultório"><img src="img/trabalhos/22-p.webp" alt="Fachada de consultório" loading="lazy" width="540" height="720"></button><figcaption>Fachada de consultório</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/24.webp" aria-label="Ampliar: Letras em placa de pedra · escritório de advocacia"><img src="img/trabalhos/24-p.webp" alt="Letras em placa de pedra · escritório de advocacia" loading="lazy" width="324" height="720"></button><figcaption>Letras em placa de pedra · escritório de advocacia</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/25.webp" aria-label="Ampliar: Placa · Graziela"><img src="img/trabalhos/25-p.webp" alt="Placa · Graziela" loading="lazy" width="324" height="720"></button><figcaption>Placa · Graziela</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/27.webp" aria-label="Ampliar: Letras em fachada · Maia Alimentos"><img src="img/trabalhos/27-p.webp" alt="Letras em fachada · Maia Alimentos" loading="lazy" width="540" height="720"></button><figcaption>Letras em fachada · Maia Alimentos</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/29.webp" aria-label="Ampliar: Logo na recepção · Nutri Clinic"><img src="img/trabalhos/29-p.webp" alt="Logo na recepção · Nutri Clinic" loading="lazy" width="720" height="540"></button><figcaption>Logo na recepção · Nutri Clinic</figcaption></figure>
+        <figure data-extra class="shot wide is-video"><button type="button" data-video="img/trabalhos/v5.mp4" aria-label="Ver vídeo: Adesivos recortados"><img src="img/trabalhos/v5-p.webp" alt="" loading="lazy" width="720" height="406"><span class="play" aria-hidden="true"></span></button><figcaption>Adesivos recortados</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/31.webp" aria-label="Ampliar: Fachada · Requinte"><img src="img/trabalhos/31-p.webp" alt="Fachada · Requinte" loading="lazy" width="421" height="720"></button><figcaption>Fachada · Requinte</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/32.webp" aria-label="Ampliar: Display com QR code · Bicholândia"><img src="img/trabalhos/32-p.webp" alt="Display com QR code · Bicholândia" loading="lazy" width="405" height="720"></button><figcaption>Display com QR code · Bicholândia</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/33.webp" aria-label="Ampliar: Display com QR code · Bicholândia"><img src="img/trabalhos/33-p.webp" alt="Display com QR code · Bicholândia" loading="lazy" width="415" height="720"></button><figcaption>Display com QR code · Bicholândia</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/34.webp" aria-label="Ampliar: Fachada · Cabana do Vale"><img src="img/trabalhos/34-p.webp" alt="Fachada · Cabana do Vale" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Cabana do Vale</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/35.webp" aria-label="Ampliar: Adesivo em muro"><img src="img/trabalhos/35-p.webp" alt="Adesivo em muro" loading="lazy" width="720" height="540"></button><figcaption>Adesivo em muro</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/36.webp" aria-label="Ampliar: Fachada · Cabana do Vale"><img src="img/trabalhos/36-p.webp" alt="Fachada · Cabana do Vale" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Cabana do Vale</figcaption></figure>
+        <figure data-extra class="shot wide is-video"><button type="button" data-video="img/trabalhos/v6.mp4" aria-label="Ver vídeo: Fachada de consultório"><img src="img/trabalhos/v6-p.webp" alt="" loading="lazy" width="720" height="406"><span class="play" aria-hidden="true"></span></button><figcaption>Fachada de consultório</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/37.webp" aria-label="Ampliar: Aplicação na fachada · Pizza Toy"><img src="img/trabalhos/37-p.webp" alt="Aplicação na fachada · Pizza Toy" loading="lazy" width="720" height="540"></button><figcaption>Aplicação na fachada · Pizza Toy</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/39.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/39-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/40.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/40-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/43.webp" aria-label="Ampliar: Letreiro · Templo Madre Tereza"><img src="img/trabalhos/43-p.webp" alt="Letreiro · Templo Madre Tereza" loading="lazy" width="540" height="720"></button><figcaption>Letreiro · Templo Madre Tereza</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/44.webp" aria-label="Ampliar: Fachada · Hair Manu"><img src="img/trabalhos/44-p.webp" alt="Fachada · Hair Manu" loading="lazy" width="324" height="720"></button><figcaption>Fachada · Hair Manu</figcaption></figure>
+        <figure data-extra class="shot tall is-video"><button type="button" data-video="img/trabalhos/v7.mp4" aria-label="Ver vídeo: Logo em acrílico espelhado dourado"><img src="img/trabalhos/v7-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Logo em acrílico espelhado dourado</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/46.webp" aria-label="Ampliar: Adesivo em porta · Atual Car"><img src="img/trabalhos/46-p.webp" alt="Adesivo em porta · Atual Car" loading="lazy" width="540" height="720"></button><figcaption>Adesivo em porta · Atual Car</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/47.webp" aria-label="Ampliar: Logo em parede · Torre"><img src="img/trabalhos/47-p.webp" alt="Logo em parede · Torre" loading="lazy" width="324" height="720"></button><figcaption>Logo em parede · Torre</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/48.webp" aria-label="Ampliar: Fachada de consultório"><img src="img/trabalhos/48-p.webp" alt="Fachada de consultório" loading="lazy" width="540" height="720"></button><figcaption>Fachada de consultório</figcaption></figure>
+        <figure data-extra class="shot wide"><button type="button" data-full="img/trabalhos/49.webp" aria-label="Ampliar: Aplicação em fachada"><img src="img/trabalhos/49-p.webp" alt="Aplicação em fachada" loading="lazy" width="720" height="540"></button><figcaption>Aplicação em fachada</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/50.webp" aria-label="Ampliar: Fachada · GL Fibra"><img src="img/trabalhos/50-p.webp" alt="Fachada · GL Fibra" loading="lazy" width="540" height="720"></button><figcaption>Fachada · GL Fibra</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/52.webp" aria-label="Ampliar: Placa de fachada · VS"><img src="img/trabalhos/52-p.webp" alt="Placa de fachada · VS" loading="lazy" width="540" height="720"></button><figcaption>Placa de fachada · VS</figcaption></figure>
+        <figure data-extra class="shot tall"><button type="button" data-full="img/trabalhos/54.webp" aria-label="Ampliar: Placa suspensa"><img src="img/trabalhos/54-p.webp" alt="Placa suspensa" loading="lazy" width="324" height="720"></button><figcaption>Placa suspensa</figcaption></figure>
       </div>
-      <div class="gallery gal-more" id="galMore" hidden>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/05.webp" aria-label="Ampliar: Envelopamento de ar-condicionado"><img src="img/trabalhos/05-p.webp" alt="Envelopamento de ar-condicionado" loading="lazy" width="720" height="540"></button><figcaption>Envelopamento de ar-condicionado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/06.webp" aria-label="Ampliar: Logo em relevo · Victória Hair &amp; Business"><img src="img/trabalhos/06-p.webp" alt="Logo em relevo · Victória Hair &amp; Business" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Victória Hair &amp; Business</figcaption></figure>
-        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v2.mp4" aria-label="Ver vídeo: Logo em relevo dourado"><img src="img/trabalhos/v2-p.webp" alt="" loading="lazy" width="400" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Logo em relevo dourado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/07.webp" aria-label="Ampliar: Logo em relevo · Magali Cavagni"><img src="img/trabalhos/07-p.webp" alt="Logo em relevo · Magali Cavagni" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo · Magali Cavagni</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/08.webp" aria-label="Ampliar: Faixa jateada em divisória de vidro"><img src="img/trabalhos/08-p.webp" alt="Faixa jateada em divisória de vidro" loading="lazy" width="540" height="720"></button><figcaption>Faixa jateada em divisória de vidro</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/09.webp" aria-label="Ampliar: Logo em relevo · Victória Hair &amp; Business"><img src="img/trabalhos/09-p.webp" alt="Logo em relevo · Victória Hair &amp; Business" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo · Victória Hair &amp; Business</figcaption></figure>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/10.webp" aria-label="Ampliar: Logo em relevo · Ecotecloss Contabilidade"><img src="img/trabalhos/10-p.webp" alt="Logo em relevo · Ecotecloss Contabilidade" loading="lazy" width="720" height="540"></button><figcaption>Logo em relevo · Ecotecloss Contabilidade</figcaption></figure>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/11.webp" aria-label="Ampliar: Adesivo de parede ilustrado"><img src="img/trabalhos/11-p.webp" alt="Adesivo de parede ilustrado" loading="lazy" width="720" height="540"></button><figcaption>Adesivo de parede ilustrado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/14.webp" aria-label="Ampliar: Fachada · Escolinha do Odair"><img src="img/trabalhos/14-p.webp" alt="Fachada · Escolinha do Odair" loading="lazy" width="405" height="720"></button><figcaption>Fachada · Escolinha do Odair</figcaption></figure>
-        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v3.mp4" aria-label="Ver vídeo: Retirada da máscara do adesivo recortado"><img src="img/trabalhos/v3-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Retirada da máscara do adesivo recortado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/15.webp" aria-label="Ampliar: Adesivo jateado em porta de vidro · Ecosul"><img src="img/trabalhos/15-p.webp" alt="Adesivo jateado em porta de vidro · Ecosul" loading="lazy" width="405" height="720"></button><figcaption>Adesivo jateado em porta de vidro · Ecosul</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/16.webp" aria-label="Ampliar: Adesivo de vitrine · Dia das Mães"><img src="img/trabalhos/16-p.webp" alt="Adesivo de vitrine · Dia das Mães" loading="lazy" width="540" height="720"></button><figcaption>Adesivo de vitrine · Dia das Mães</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/17.webp" aria-label="Ampliar: Logo em relevo dourado"><img src="img/trabalhos/17-p.webp" alt="Logo em relevo dourado" loading="lazy" width="324" height="720"></button><figcaption>Logo em relevo dourado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/18.webp" aria-label="Ampliar: Logo em relevo · Carmem Hair Salon"><img src="img/trabalhos/18-p.webp" alt="Logo em relevo · Carmem Hair Salon" loading="lazy" width="540" height="720"></button><figcaption>Logo em relevo · Carmem Hair Salon</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/19.webp" aria-label="Ampliar: Logo em acrílico espelhado"><img src="img/trabalhos/19-p.webp" alt="Logo em acrílico espelhado" loading="lazy" width="324" height="720"></button><figcaption>Logo em acrílico espelhado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/21.webp" aria-label="Ampliar: Fachada de loja"><img src="img/trabalhos/21-p.webp" alt="Fachada de loja" loading="lazy" width="324" height="720"></button><figcaption>Fachada de loja</figcaption></figure>
-        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v4.mp4" aria-label="Ver vídeo: Retirada da máscara do adesivo recortado"><img src="img/trabalhos/v4-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Retirada da máscara do adesivo recortado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/22.webp" aria-label="Ampliar: Fachada de consultório"><img src="img/trabalhos/22-p.webp" alt="Fachada de consultório" loading="lazy" width="540" height="720"></button><figcaption>Fachada de consultório</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/24.webp" aria-label="Ampliar: Letras em placa de pedra · escritório de advocacia"><img src="img/trabalhos/24-p.webp" alt="Letras em placa de pedra · escritório de advocacia" loading="lazy" width="324" height="720"></button><figcaption>Letras em placa de pedra · escritório de advocacia</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/25.webp" aria-label="Ampliar: Placa · Graziela"><img src="img/trabalhos/25-p.webp" alt="Placa · Graziela" loading="lazy" width="324" height="720"></button><figcaption>Placa · Graziela</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/27.webp" aria-label="Ampliar: Letras em fachada · Maia Alimentos"><img src="img/trabalhos/27-p.webp" alt="Letras em fachada · Maia Alimentos" loading="lazy" width="540" height="720"></button><figcaption>Letras em fachada · Maia Alimentos</figcaption></figure>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/29.webp" aria-label="Ampliar: Logo na recepção · Nutri Clinic"><img src="img/trabalhos/29-p.webp" alt="Logo na recepção · Nutri Clinic" loading="lazy" width="720" height="540"></button><figcaption>Logo na recepção · Nutri Clinic</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/30.webp" aria-label="Ampliar: Placa suspensa · Requinte"><img src="img/trabalhos/30-p.webp" alt="Placa suspensa · Requinte" loading="lazy" width="493" height="720"></button><figcaption>Placa suspensa · Requinte</figcaption></figure>
-        <figure class="shot wide is-video"><button type="button" data-video="img/trabalhos/v5.mp4" aria-label="Ver vídeo: Adesivos recortados"><img src="img/trabalhos/v5-p.webp" alt="" loading="lazy" width="720" height="406"><span class="play" aria-hidden="true"></span></button><figcaption>Adesivos recortados</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/31.webp" aria-label="Ampliar: Fachada · Requinte"><img src="img/trabalhos/31-p.webp" alt="Fachada · Requinte" loading="lazy" width="421" height="720"></button><figcaption>Fachada · Requinte</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/32.webp" aria-label="Ampliar: Display com QR code · Bicholândia"><img src="img/trabalhos/32-p.webp" alt="Display com QR code · Bicholândia" loading="lazy" width="405" height="720"></button><figcaption>Display com QR code · Bicholândia</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/33.webp" aria-label="Ampliar: Display com QR code · Bicholândia"><img src="img/trabalhos/33-p.webp" alt="Display com QR code · Bicholândia" loading="lazy" width="415" height="720"></button><figcaption>Display com QR code · Bicholândia</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/34.webp" aria-label="Ampliar: Fachada · Cabana do Vale"><img src="img/trabalhos/34-p.webp" alt="Fachada · Cabana do Vale" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Cabana do Vale</figcaption></figure>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/35.webp" aria-label="Ampliar: Adesivo em muro"><img src="img/trabalhos/35-p.webp" alt="Adesivo em muro" loading="lazy" width="720" height="540"></button><figcaption>Adesivo em muro</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/36.webp" aria-label="Ampliar: Fachada · Cabana do Vale"><img src="img/trabalhos/36-p.webp" alt="Fachada · Cabana do Vale" loading="lazy" width="540" height="720"></button><figcaption>Fachada · Cabana do Vale</figcaption></figure>
-        <figure class="shot wide is-video"><button type="button" data-video="img/trabalhos/v6.mp4" aria-label="Ver vídeo: Fachada de consultório"><img src="img/trabalhos/v6-p.webp" alt="" loading="lazy" width="720" height="406"><span class="play" aria-hidden="true"></span></button><figcaption>Fachada de consultório</figcaption></figure>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/37.webp" aria-label="Ampliar: Aplicação na fachada · Pizza Toy"><img src="img/trabalhos/37-p.webp" alt="Aplicação na fachada · Pizza Toy" loading="lazy" width="720" height="540"></button><figcaption>Aplicação na fachada · Pizza Toy</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/39.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/39-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/40.webp" aria-label="Ampliar: Fachada adesivada · Pizza Toy"><img src="img/trabalhos/40-p.webp" alt="Fachada adesivada · Pizza Toy" loading="lazy" width="540" height="720"></button><figcaption>Fachada adesivada · Pizza Toy</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/43.webp" aria-label="Ampliar: Letreiro · Templo Madre Tereza"><img src="img/trabalhos/43-p.webp" alt="Letreiro · Templo Madre Tereza" loading="lazy" width="540" height="720"></button><figcaption>Letreiro · Templo Madre Tereza</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/44.webp" aria-label="Ampliar: Fachada · Hair Manu"><img src="img/trabalhos/44-p.webp" alt="Fachada · Hair Manu" loading="lazy" width="324" height="720"></button><figcaption>Fachada · Hair Manu</figcaption></figure>
-        <figure class="shot tall is-video"><button type="button" data-video="img/trabalhos/v7.mp4" aria-label="Ver vídeo: Logo em acrílico espelhado dourado"><img src="img/trabalhos/v7-p.webp" alt="" loading="lazy" width="405" height="720"><span class="play" aria-hidden="true"></span></button><figcaption>Logo em acrílico espelhado dourado</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/46.webp" aria-label="Ampliar: Adesivo em porta · Atual Car"><img src="img/trabalhos/46-p.webp" alt="Adesivo em porta · Atual Car" loading="lazy" width="540" height="720"></button><figcaption>Adesivo em porta · Atual Car</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/47.webp" aria-label="Ampliar: Logo em parede · Torre"><img src="img/trabalhos/47-p.webp" alt="Logo em parede · Torre" loading="lazy" width="324" height="720"></button><figcaption>Logo em parede · Torre</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/48.webp" aria-label="Ampliar: Fachada de consultório"><img src="img/trabalhos/48-p.webp" alt="Fachada de consultório" loading="lazy" width="540" height="720"></button><figcaption>Fachada de consultório</figcaption></figure>
-        <figure class="shot wide"><button type="button" data-full="img/trabalhos/49.webp" aria-label="Ampliar: Aplicação em fachada"><img src="img/trabalhos/49-p.webp" alt="Aplicação em fachada" loading="lazy" width="720" height="540"></button><figcaption>Aplicação em fachada</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/50.webp" aria-label="Ampliar: Fachada · GL Fibra"><img src="img/trabalhos/50-p.webp" alt="Fachada · GL Fibra" loading="lazy" width="540" height="720"></button><figcaption>Fachada · GL Fibra</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/52.webp" aria-label="Ampliar: Placa de fachada · VS"><img src="img/trabalhos/52-p.webp" alt="Placa de fachada · VS" loading="lazy" width="540" height="720"></button><figcaption>Placa de fachada · VS</figcaption></figure>
-        <figure class="shot tall"><button type="button" data-full="img/trabalhos/54.webp" aria-label="Ampliar: Placa suspensa"><img src="img/trabalhos/54-p.webp" alt="Placa suspensa" loading="lazy" width="324" height="720"></button><figcaption>Placa suspensa</figcaption></figure>
-      </div>
-      <div class="more-bar"><button type="button" class="btn btn-line" id="moreBtn" aria-expanded="false" aria-controls="galMore">Ver mais trabalhos (44)</button></div>
+      <div class="more-bar"><button type="button" class="btn btn-line" id="moreBtn" aria-expanded="false" aria-controls="gallery">Ver mais trabalhos (43)</button></div>
     </div>
   </section>
 
@@ -771,21 +780,89 @@ footer span a:hover { color: var(--gold-light); }
 
 /* work gallery: "ver mais" toggle and a lightbox with arrows, keys and swipe */
 (function () {
-  var more = document.getElementById('galMore'), moreBtn = document.getElementById('moreBtn');
+  var gal = document.getElementById('gallery'), moreBtn = document.getElementById('moreBtn');
   var lb = document.getElementById('lb'), media = document.getElementById('lbMedia'), cap = document.getElementById('lbCap');
-  if (!more || !lb) return;
-  var label = moreBtn.textContent;
+  if (!gal || !lb) return;
+  var figs = Array.prototype.slice.call(gal.querySelectorAll('.shot'));
+  var label = moreBtn.textContent, expanded = false, cols = [];
+  var mqTwo = window.matchMedia('(max-width: 860px)');
+
+  // fade each photo in once it has downloaded; shimmer until then
+  figs.forEach(function (f) {
+    var img = f.querySelector('img');
+    if (img.complete && img.naturalWidth) return;
+    f.classList.add('loading');
+    function done() { f.classList.remove('loading'); }
+    img.addEventListener('load', done); img.addEventListener('error', done);
+  });
+
+  function tileH(f) { return f.getBoundingClientRect().height + parseFloat(getComputedStyle(f).marginBottom); }
+  // try every way of dealing these tiles into the columns (on top of what is already there)
+  // and keep the one whose tallest column is shortest
+  function bestSplit(hs, base, pinFirst) {
+    var n = base.length, sums = base.slice(), pick = [], best = null, bestScore = Infinity;
+    var fresh = base.every(function (b) { return b === 0; });
+    (function go(j) {
+      var mx = Math.max.apply(null, sums);
+      if (mx * 1000 >= bestScore) return;
+      if (j === hs.length) {
+        var score = mx * 1000 + (mx - Math.min.apply(null, sums));
+        if (score < bestScore) { bestScore = score; best = pick.slice(); }
+        return;
+      }
+      for (var k = 0; k < n; k++) {
+        if (pinFirst && j === 0 && k > 0) break;
+        if (fresh && sums[k] === 0 && k > 0 && sums[k - 1] === 0) continue; // empty columns are interchangeable
+        sums[k] += hs[j]; pick[j] = k; go(j + 1); sums[k] -= hs[j];
+      }
+    })(0);
+    return best;
+  }
+  function deal(items, pinFirst) {
+    var hs = items.map(function (f) { cols[0].appendChild(f); return tileH(f); });
+    items.forEach(function (f) { f.remove(); });
+    var base = cols.map(function (c) { return c.getBoundingClientRect().height; });
+    var pick = bestSplit(hs, base, pinFirst);
+    items.forEach(function (f, j) { cols[pick[j]].appendChild(f); });
+  }
+  // extras: shortest column first, then the last few are re-dealt so the gallery ends level
+  function placeExtras(animate) {
+    var extras = figs.filter(function (f) { return f.hasAttribute('data-extra'); }), n = 0;
+    extras.forEach(function (f) {
+      if (animate) { f.style.setProperty('--d', Math.min(n++, 14) * 45 + 'ms'); f.classList.add('enter'); }
+      var k = 0;
+      for (var i = 1; i < cols.length; i++) if (cols[i].offsetHeight < cols[k].offsetHeight - 1) k = i;
+      cols[k].appendChild(f);
+    });
+    deal(extras.slice(-9), false);
+  }
+  function layout() {
+    var n = mqTwo.matches ? 2 : 3;
+    gal.classList.add('masonry');
+    gal.textContent = ''; cols = [];
+    for (var i = 0; i < n; i++) { var c = document.createElement('div'); c.className = 'gcol'; gal.appendChild(c); cols.push(c); }
+    figs.forEach(function (f) { f.classList.remove('enter'); });
+    deal(figs.filter(function (f) { return !f.hasAttribute('data-extra'); }), true);
+    if (expanded) placeExtras(false);
+  }
+  layout();
+  mqTwo.addEventListener('change', layout);
+
   moreBtn.addEventListener('click', function () {
-    var open = more.hidden;
-    more.hidden = !open;
-    moreBtn.setAttribute('aria-expanded', String(open));
-    moreBtn.textContent = open ? 'Mostrar menos' : label;
-    if (!open) document.getElementById('trabalhos').scrollIntoView({ block: 'start' });
+    expanded = !expanded;
+    moreBtn.setAttribute('aria-expanded', String(expanded));
+    moreBtn.textContent = expanded ? 'Mostrar menos' : label;
+    if (expanded) {
+      placeExtras(true);
+    } else {
+      layout();
+      document.getElementById('trabalhos').scrollIntoView({ block: 'start' });
+    }
   });
 
   var list = [], idx = 0;
   function visible() {
-    return Array.prototype.filter.call(document.querySelectorAll('#trabalhos .shot button'), function (b) { return !b.closest('[hidden]'); });
+    return figs.filter(function (f) { return f.isConnected; }).map(function (f) { return f.querySelector('button'); });
   }
   function show(i) {
     idx = (i + list.length) % list.length;
