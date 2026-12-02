@@ -113,6 +113,11 @@ a { color: inherit; }
 .hero h1 .w { display: inline-block; animation: rise .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 80ms + 100ms); }
 .hero h1 .gold-text { padding-top: .18em; margin-top: -.18em; background-image: linear-gradient(180deg, #b98428 0%, #e2b64e 20%, #f8e7a0 42%, #c08a2a 70%, #f0cf6a 100%); }
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } }
+/* 25-year seal: big gold number with a gold rule and a two-line label */
+.years { margin: 0; display: flex; align-items: center; gap: 18px; animation: rise .8s cubic-bezier(.2,.8,.2,1) .45s both; }
+.years .num { font-family: var(--display); font-weight: 900; font-size: clamp(76px, 7vw, 112px); line-height: .8; letter-spacing: -.01em; font-variant-numeric: tabular-nums; padding-top: .12em; margin-top: -.12em; background-image: linear-gradient(180deg, #b98428 0%, #e2b64e 20%, #f8e7a0 42%, #c08a2a 70%, #f0cf6a 100%); }
+.years .lbl { padding: 6px 0 6px 18px; border-left: 2px solid var(--gold); font-family: var(--mono); font-size: clamp(12px, .95vw, 14px); letter-spacing: .14em; text-transform: uppercase; line-height: 1.6; color: var(--soft); }
+.years .lbl b { color: var(--gold-light); font-weight: 600; }
 .lede { margin: 0; max-width: 50ch; font-size: clamp(18px, 1.3vw, 21px); color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
@@ -241,6 +246,7 @@ section { padding-block: 96px 0; scroll-margin-top: 16px; }
 .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; font-weight: 700; text-align: right; }
+.facts dd.gold { color: var(--gold-light); }
 
 /* contact */
 .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
@@ -376,7 +382,8 @@ footer span a:hover { color: var(--gold-light); }
     <div class="hero-text">
       <p class="eyebrow">Aplicação de adesivos · Robelei Santos</p>
       <h1><span class="w" style="--i:0">Adesivo</span> <span class="w" style="--i:1">aplicado</span> <span class="w" style="--i:2">com</span> <span class="w gold-text" style="--i:3">precisão.</span></h1>
-      <p class="lede">Há 25 anos trabalhando com comunicação visual. Adesivos em veículos, vitrines, paredes e fachadas, envelopamento, letras em PVC, acrílico e MDF e plotagem. O atendimento é direto com o Robelei, da medição ao acabamento.</p>
+      <p class="years"><span class="num gold-text" id="yearsNum">25</span> <span class="lbl"><b>anos</b> de experiência<br>em comunicação visual</span></p>
+      <p class="lede">Adesivos em veículos, vitrines, paredes e fachadas, envelopamento, letras em PVC, acrílico e MDF e plotagem. O atendimento é direto com o Robelei, da medição ao acabamento.</p>
       <div class="actions">
         <a class="btn btn-gold" href="https://wa.me/5554999318860?text=Ol%C3%A1%2C%20Robelei!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>Pedir orçamento</a>
         <a class="btn btn-line" href="#servicos">Ver serviços</a>
@@ -514,7 +521,7 @@ footer span a:hover { color: var(--gold-light); }
         <dl class="facts">
           <div><dt>Responsável</dt><dd>Robelei Santos</dd></div>
           <div><dt>Especialidade</dt><dd>Aplicação de adesivos</dd></div>
-          <div><dt>Experiência</dt><dd>25 anos em comunicação visual</dd></div>
+          <div><dt>Experiência</dt><dd class="gold">25 anos em comunicação visual</dd></div>
           <div><dt>Endereço</dt><dd>R. Princesa Isabel, 148 · Centro</dd></div>
           <div><dt>Orçamentos</dt><dd>Seg. a sáb., 8h às 18h</dd></div>
           <div><dt>Aplicações</dt><dd>Somente à tarde</dd></div>
@@ -610,6 +617,22 @@ footer span a:hover { color: var(--gold-light); }
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+/* 25-year seal counts up from 0 as the hero comes in */
+(function () {
+  var el = document.getElementById('yearsNum');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var target = 25, dur = 1400, t0 = null;
+  el.textContent = '0';
+  function step(t) {
+    if (t0 === null) t0 = t;
+    var p = Math.min(1, (t - t0 - 450) / dur);
+    if (p < 0) p = 0;
+    el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+})();
+
 /* map color switch: gold (default) or Google's original colors; remembered per visitor */
 (function () {
   var map = document.querySelector('.map');
